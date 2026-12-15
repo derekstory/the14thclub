@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://the14thclub.com/sitemap.xml

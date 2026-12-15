@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why a 15-foot putt gets 17 feet of roll | The 14th Club</title>
+<meta name="description" content="Try an interactive putting model from The 14th Club. See how a small change in stroke speed affects roll on a flat green and why the cup sits at 15 feet.">
+<link rel="canonical" href="https://the14thclub.com/journal/putting-pace/">
+<link rel="icon" href="/icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The 14th Club">
+<meta property="og:title" content="Why a 15-foot putt gets 17 feet of roll">
+<meta property="og:url" content="https://the14thclub.com/journal/putting-pace/">
+<meta property="og:description" content="Try an interactive putting model from The 14th Club. See how a small change in stroke speed affects roll on a flat green and why the cup sits at 15 feet.">
+<meta property="og:image" content="https://the14thclub.com/journal/media/laurel-green.jpg">
+<meta property="og:image:alt" content="The red flag on the first green at Laurel Ridge, looking back down the tree-lined fairway.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/brand.css?v=20261030-3">
+<link rel="stylesheet" href="/journal/journal.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "url": "https://the14thclub.com/journal/putting-pace/",
+  "headline": "Why a 15-foot putt gets 17 feet of roll",
+  "description": "Try an interactive putting model from The 14th Club. See how a small change in stroke speed affects roll on a flat green and why the cup sits at 15 feet.",
+  "inLanguage": "en",
+  "image": "https://the14thclub.com/journal/media/laurel-green.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Derek Story"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Watch This Move LLC",
+    "url": "https://watchthismove.com"
+  },
+  "articleSection": "On the green",
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://the14thclub.com/journal/",
+    "name": "Club Journal"
+  }
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <nav class="frame" aria-label="Main">
+    <a class="mark" href="/"><img src="/wordmark.png" alt="The 14th Club home" width="1734" height="907"></a>
+    <a class="masthead" href="/journal/">Journal</a>
+    <a class="store" href="https://apps.apple.com/app/id6805187819">App Store <span class="arrow" aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+<article>
+    <header class="opener frame">
+      <p class="kicker">On the green</p>
+      <h1>Why a 15-foot putt gets 17 feet of roll</h1>
+      <p class="deck">Take away the cup and see how far the ball would go. Try it with the same calculation I use in the game.</p>
+      <p class="byline"><a rel="author" href="mailto:info@watchthismove.com">Derek Story</a> <span>December 2026</span></p>
+    </header>
+    <figure class="lead frame">
+      <img src="/journal/media/laurel-green.jpg" width="1600" height="900" fetchpriority="high" alt="The red flag on the first green at Laurel Ridge, looking back down the tree-lined fairway.">
+      <figcaption>Looking back from the first green at Laurel Ridge. Captured in Unity.</figcaption>
+    </figure>
+  <div class="prose">
+    <p class="opening">Picture a straight 15-foot putt. You miss the left edge by an inch, and the ball comes to rest two feet behind the hole. How far did you mean to hit it?</p>
+
+    <p>When I built the putting lesson for The 14th Club, I had to put a number on that.</p>
+
+    <p>The lesson asks you to make one smooth stroke with your iPhone for a 15-foot putt. I could have taken the speed of that stroke and told the game, “This is how hard you hit a ball to make it stop after 15 feet.”</p>
+
+    <p>But I’d asked you to hole it. There’s a difference.</p>
+
+    <h2>Take the cup out of the green</h2>
+    <p>When I picture holing that putt, the ball still has some speed when it reaches the front edge. Fill in the hole and it keeps going. I picked two feet as the allowance for that extra roll. That’s where the 17 comes from.</p>
+
+    <p>It’s a starting point for translating a gesture into a distance. The first thing I’d try in the example below is taking just ten percent off the stroke. See if you can guess where the ball will stop.</p>
+
+    <figure class="pace">
+      <fieldset>
+        <legend>Try a putt on a flat green</legend>
+        <div class="track" style="--roll:56.6667%" aria-hidden="true"><i class="flag"></i><span>Hole · 15 ft</span></div>
+        <output class="number" id="result" for="speed">17.0 ft of roll · 2.0 ft past</output>
+        <div id="controls" hidden>
+          <label for="speed">Stroke speed · <strong id="percentage">100%</strong> of your calibration</label>
+          <input id="speed" type="range" min="50" max="130" value="100" step="1" aria-describedby="flat">
+          <button type="button" id="reset">Reset to 100%</button>
+        </div>
+      </fieldset>
+      <figcaption id="flat">This shows where the ball would stop with the cup filled in. The flag marks 15 feet. The game also accounts for the slope and how the ball meets the cup.</figcaption>
+    </figure>
+    <script src="pace.js"></script>
+
+    <h2>A little slower goes a lot shorter</h2>
+    <p>On the default setting, I take the speed of your stroke relative to the one you made in the lesson, multiply that ratio by itself and then multiply by 17 feet. That follows the way the ball slows down under constant friction on a flat surface in the game.</p>
+
+    <p>At 90 percent, you get 0.9 × 0.9 × 17. The ball rolls about 13.8 feet. You started with enough pace to go two feet past and now you’re more than a foot short.</p>
+
+    <p>Try 94 percent. You’ve just about used up those two extra feet.</p>
+
+    <h2>What changes when you adjust the feel?</h2>
+    <p>Say the 15-footer feels good but you keep racing longer putts past the hole. There’s a problem with slowing every stroke down. You’d lose the one distance you already liked.</p>
+
+    <p>So the pace adjustment changes how quickly the distance grows on either side of that one stroke. At the exact speed you recorded, the ratio is one. Raise one to any power you like and you still get one. Your reference stroke stays put.</p>
+
+    <p>On an actual green there’s another reason I like having one familiar stroke. Once you have a feel for that distance, you can look at the slope and ask a much more interesting question. How much of that stroke do you dare use going downhill?</p>
+
+    <p class="ask">You can see the other end of the range in <a href="/journal/iphone-golf-swing/">the five-footer for eagle on Laurel Ridge</a>. The phone barely needs to move.</p>
+
+    <div class="credit">
+      <p>More from <a href="/journal/">the journal</a> · <a href="mailto:info@watchthismove.com">Write to Derek</a></p>
+      <a class="store" href="https://apps.apple.com/app/id6805187819">View on the App Store <span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</article>
+<a class="next frame" href="/journal/iphone-golf-swing/">
+  <img src="/journal/media/sorairo-lake.jpg" width="1600" height="900" loading="lazy" alt="The last light of the day reflected in a lake at Sorairo Valley.">
+  <span><span class="kicker">Read next</span><strong>I turned my iPhone into a golf club</strong></span>
+  <span class="arrow" aria-hidden="true">→</span>
+</a>
+</main>
+<footer class="end frame">
+  <p>© 2026 Watch This Move LLC</p>
+  <nav aria-label="Footer">
+    <a href="/">The 14th Club</a>
+    <a href="/support/">Support</a>
+    <a href="/privacy/">Privacy</a>
+  </nav>
+</footer>
+</body>
+</html>

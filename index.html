@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The 14th Club — Real-swing golf for iPhone</title>
 <meta name="description" content="The 14th Club is an iPhone golf game: grip your phone like a club and swing — real motion becomes real ball flight. Full rounds, real stats, no ads, no coins. Free front nine on the App Store.">
+<link rel="canonical" href="https://the14thclub.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The 14th Club — Real-swing golf for iPhone">
+<meta property="og:description" content="Swing your iPhone like a golf club. Play the front nine at Laurel Ridge for free.">
+<meta property="og:url" content="https://the14thclub.com/">
+<meta property="og:image" content="https://the14thclub.com/journal/media/laurel-approach.jpg">
+<meta property="og:image:alt" content="The green beyond the pond at Laurel Ridge, hole 3.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="256x256" href="/icon.png?v=20261030">
 <link rel="apple-touch-icon" href="/icon.png?v=20261030">
 <style>
@@ -92,6 +100,14 @@
   .noads .rule.r{background:linear-gradient(90deg,rgba(193,158,94,.55),transparent)}
   footer nav{margin-bottom:14px}
   footer nav a{margin:0 12px; color:var(--cream)}
+  .journal-link{display:grid;grid-template-columns:42% 1fr;align-items:center;text-align:left;
+    gap:clamp(22px,4vw,52px);color:var(--cream)}
+  .journal-link img{display:block;width:100%;height:auto;border-radius:6px}
+  .journal-link strong{display:block;font-size:clamp(1.6rem,3.6vw,2.28rem);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+  .journal-link span{display:block;font-size:1rem;margin-top:14px;color:#D3DCE0}
+  .journal-link:hover{text-decoration:none}
+  .journal-link:hover strong{text-decoration:underline;text-decoration-thickness:1px}
+  @media(max-width:640px){.journal-link{grid-template-columns:1fr}.landing .wordmark{max-width:100%}}
 </style>
 <link rel="stylesheet" href="/brand.css?v=20261030-3">
 </head>
@@ -125,6 +141,19 @@
       <span class="gold">unlimited nine-hole demo</span> — the front nine at
       Laurel Ridge. Free, no timer, no strings, yours to keep.</p>
     </div>
+  </div>
+</section>
+
+<section id="journal">
+  <div class="wrap">
+    <h2>From the <a href="/journal/">Club Journal</a></h2>
+    <a class="journal-link" href="/journal/iphone-golf-swing/">
+      <img loading="lazy" src="/journal/media/laurel-approach.jpg" width="1600" height="900" alt="The third hole at Laurel Ridge, captured in Unity.">
+      <div>
+        <strong>I turned my iPhone into a golf club</strong>
+        <span>Watch the last two shots of an eagle on Laurel Ridge and find out why the screen goes dark when you swing. <b aria-hidden="true">→</b></span>
+      </div>
+    </a>
   </div>
 </section>
 
@@ -197,6 +226,7 @@
 <footer>
   <div class="wrap">
     <nav>
+      <a href="/journal/">Journal</a>
       <a href="support/">Support</a>
       <a href="privacy/">Privacy</a>
       <a href="mailto:info@watchthismove.com">Contact</a>

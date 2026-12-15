@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I turned my iPhone into a golf club | The 14th Club</title>
+<meta name="description" content="Derek Story explains how The 14th Club reads a golf swing on iPhone. Watch a three-wood and an eagle putt on the free front nine at Laurel Ridge.">
+<link rel="canonical" href="https://the14thclub.com/journal/iphone-golf-swing/">
+<link rel="icon" href="/icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The 14th Club">
+<meta property="og:title" content="I turned my iPhone into a golf club">
+<meta property="og:url" content="https://the14thclub.com/journal/iphone-golf-swing/">
+<meta property="og:description" content="Derek Story explains how The 14th Club reads a golf swing on iPhone. Watch a three-wood and an eagle putt on the free front nine at Laurel Ridge.">
+<meta property="og:image" content="https://the14thclub.com/journal/media/laurel-approach.jpg">
+<meta property="og:image:alt" content="A view across the water toward the third green at Laurel Ridge.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/brand.css?v=20261030-3">
+<link rel="stylesheet" href="/journal/journal.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "url": "https://the14thclub.com/journal/iphone-golf-swing/",
+  "headline": "I turned my iPhone into a golf club",
+  "description": "Derek Story explains how The 14th Club reads a golf swing on iPhone. Watch a three-wood and an eagle putt on the free front nine at Laurel Ridge.",
+  "inLanguage": "en",
+  "image": "https://the14thclub.com/journal/media/laurel-approach.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Derek Story"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Watch This Move LLC",
+    "url": "https://watchthismove.com"
+  },
+  "articleSection": "Making the game",
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://the14thclub.com/journal/",
+    "name": "Club Journal"
+  }
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <nav class="frame" aria-label="Main">
+    <a class="mark" href="/"><img src="/wordmark.png" alt="The 14th Club home" width="1734" height="907"></a>
+    <a class="masthead" href="/journal/">Journal</a>
+    <a class="store" href="https://apps.apple.com/app/id6805187819">App Store <span class="arrow" aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+<article>
+  <header class="film">
+   <div class="frame">
+    <div class="opener">
+      <p class="kicker">Making the game</p>
+      <h1>I turned my iPhone into a golf club</h1>
+      <p class="deck">The trickiest swing to get right was the one you never took.</p>
+      <p class="byline"><a rel="author" href="mailto:info@watchthismove.com">Derek Story</a> <span>December 2026</span></p>
+    </div>
+    <figure>
+      <div class="player">
+        <video controls playsinline preload="none" width="720" height="1564" poster="/journal/media/three-wood.jpg"
+               aria-label="Laurel Ridge, hole one. A three-wood from 228 yards leaves a five-foot putt for eagle.">
+          <source src="/journal/media/laurel-ridge-eagle.mp4" type="video/mp4">
+          <track kind="captions" src="/journal/media/laurel-ridge-eagle.vtt" label="English" srclang="en">
+          <a href="/journal/media/laurel-ridge-eagle.mp4">Watch the two shots</a>
+        </video>
+        <button id="play" type="button" hidden aria-label="Play the 28-second eagle clip"></button>
+      </div>
+      <script>
+        const film = document.querySelector('video');
+        const play = document.querySelector('#play');
+        play.hidden = false;
+        film.controls = false;
+        play.addEventListener('click', () => {
+          play.hidden = true;
+          film.controls = true;
+          film.focus({preventScroll: true});
+          film.play().catch(() => { /* Keep the native controls available for retry. */ });
+        });
+      </script>
+      <figcaption>Laurel Ridge · Hole 1<br>iPhone recording · 28 seconds</figcaption>
+    </figure>
+   </div>
+  </header>
+  <div class="prose">
+    <p class="opening">There’s a stretch of black screen in that video that I’d usually cut out of a golf highlight. I left it in because that’s when you’re playing.</p>
+
+    <p>The ball is in the fairway on the first hole at Laurel Ridge. There are 228 yards left to the pin. Watch the little number on the screen change as the aim moves back from the hole. The plan is to carry the three-wood 219 yards and let the ball run the rest of the way.</p>
+
+    <p>Then the fairway disappears.</p>
+
+    <p>I’m Derek, the developer of The 14th Club. To play a shot, you hold your iPhone between your palms like the grip of a club. You lower it, wait for a buzz, and swing. By the time you lift the screen back into view, the ball is on its way.</p>
+
+    <h2>The swing that should count for nothing</h2>
+    <p>Imagine you’ve just settled over that three-wood. You’re a little unsure how far you need to carry it. So you lift the phone to check.</p>
+
+    <p>You know exactly what you’re doing. The phone has a problem. A moment ago it was still. Now it’s moving up and away from the ball. That sounds a lot like the beginning of a backswing.</p>
+
+    <p>An early version of the game tried to spot the difference by watching for a short pause. If you raised the phone and held it for a fraction of a second, the game would call off the shot. That worked beautifully for a quick look at the screen. It also canceled perfectly good swings by people who took their time at the top.</p>
+
+    <p>Try telling a golfer the fix is to change their tempo.</p>
+
+    <h2>Which way is the glass facing?</h2>
+    <p>The useful clue turned out to be the way you read a phone. You tilt the glass back toward your face. In a normal backswing, with your hands wrapped around the phone, the glass tends to travel more edge-on.</p>
+
+    <p>The game can tell which way gravity points relative to the screen. That gives it one more question to ask when the phone comes up. Is it upright, fairly quiet, and tilted so you can read it? If so, a brief look is enough to back out. Otherwise, it gives you time to finish the swing.</p>
+
+    <p>There’s a nice side effect. You can stand over the ball, change your mind about the club, check the wind and start again. You don’t have to remember a gesture for second thoughts.</p>
+
+    <figure class="wide">
+      <img src="/journal/media/laurel-approach.jpg" width="1600" height="900" loading="lazy" alt="A pond cuts across the front of the third green at Laurel Ridge, with bunkers behind the flag and to the right.">
+      <figcaption>Laurel Ridge, hole 3. This is a good place to double-check the carry. Captured in Unity.</figcaption>
+    </figure>
+
+    <h2>Where do you put the ball?</h2>
+    <p>In a real swing, impact is an easy event to explain. There’s a ball in the way. In my game, the only thing in your hands is the phone.</p>
+
+    <p>That little pause before the buzz gives the game a starting position. On the way back through, it looks for the phone returning to that position at speed. Around that instant it reads how fast you’re swinging and where the shot should start. For a draw or a fade, you can set the curve on the screen before you lower the phone.</p>
+
+    <p>It’s a game, so the distances belong to the golfer on the screen. The 227 yards the three-wood travels in the clip won’t tell you which club to pull out of your bag on Saturday. What I want you to recognize is the decision you made with 228 to go, and that little wait while you find out whether you got it right.</p>
+
+    <h2>Five feet left</h2>
+    <p>Look at the end of the video. The ball rolls up close enough that you can see the shadow of the flagstick. Now you have five feet for eagle, and the phone goes dark again.</p>
+
+    <p>A putting stroke is so small that the change in tilt can be hard to pick up. For that one I use the gyroscope to follow the little arc back and through. You choose the line on the screen and supply the pace with your hands.</p>
+
+    <p>Of those two shots, I’d hate to have to hit the five-footer twice.</p>
+
+    <p class="ask">You can play the front nine at Laurel Ridge for free. If you try that opening par five, <a href="mailto:info@watchthismove.com?subject=Laurel%20Ridge%20first%20hole">tell me what you did with your second shot</a>. Did you go for it?</p>
+
+    <div class="credit">
+      <p>More from <a href="/journal/">the journal</a> · <a href="mailto:info@watchthismove.com">Write to Derek</a></p>
+      <a class="store" href="https://apps.apple.com/app/id6805187819">View on the App Store <span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</article>
+<a class="next frame" href="/journal/pearlwind-gardens/">
+  <img src="/journal/media/pearlwind-18.jpg" width="1600" height="900" loading="lazy" alt="An aerial view of the last hole at Pearlwind Gardens. The fairway curves around the left edge of the lake, with pink trees on both sides.">
+  <span><span class="kicker">Read next</span><strong>What I kept from an AI sketch of a golf course</strong></span>
+  <span class="arrow" aria-hidden="true">→</span>
+</a>
+</main>
+<footer class="end frame">
+  <p>© 2026 Watch This Move LLC</p>
+  <nav aria-label="Footer">
+    <a href="/">The 14th Club</a>
+    <a href="/support/">Support</a>
+    <a href="/privacy/">Privacy</a>
+  </nav>
+</footer>
+</body>
+</html>
