@@ -2,240 +2,339 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#0b2530">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The 14th Club — Real-swing golf for iPhone</title>
-<meta name="description" content="The 14th Club is an iPhone golf game: grip your phone like a club and swing — real motion becomes real ball flight. Full rounds, real stats, no ads, no coins. Free front nine on the App Store.">
+<title>The 14th Club | Motion-Controlled Golf Game for iPhone</title>
+<meta name="description" content="Swing your phone to drive, chip and putt in The 14th Club, a golf game for iPhone. Play nine holes free, solo or online with a friend. No ads or subscriptions.">
 <link rel="canonical" href="https://the14thclub.com/">
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The 14th Club — Real-swing golf for iPhone">
-<meta property="og:description" content="Swing your iPhone like a golf club. Play the front nine at Laurel Ridge for free.">
+<meta property="og:site_name" content="The 14th Club">
+<meta property="og:title" content="The 14th Club | Swing your iPhone like a golf club">
+<meta property="og:description" content="Play the front nine at Laurel Ridge for free, solo or online with a friend. Your swing sets the power and starting line.">
 <meta property="og:url" content="https://the14thclub.com/">
-<meta property="og:image" content="https://the14thclub.com/journal/media/laurel-approach.jpg">
-<meta property="og:image:alt" content="The green beyond the pond at Laurel Ridge, hole 3.">
+<meta property="og:image" content="https://the14thclub.com/media/swing-your-phone.jpg">
+<meta property="og:image:alt" content="Swing your phone. The 14th Club on an iPhone against a coastal golf course.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="apple-itunes-app" content="app-id=6805187819">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="256x256" href="/icon.png?v=20261030">
-<link rel="apple-touch-icon" href="/icon.png?v=20261030">
-<style>
-  :root{
-    --ink:#142C38; --cream:#F4EFE2; --cream-dim:rgba(244,239,226,.8);
-    --green:#2D6E2D; --green-bright:#E0C387; --gold:#C19E5E;
-    --card:#243F50; --hairline:rgba(193,158,94,.35);
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{
-    background:var(--ink); color:var(--cream);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased; line-height:1.6;
-  }
-  a{color:var(--gold); text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:680px; margin:0 auto; padding:0 24px}
-
-  /* ── Hero ── */
-  header{padding:88px 0 64px; text-align:center;
-    background:
-      radial-gradient(1200px 500px at 50% -160px, rgba(45,110,45,.35), transparent 70%),
-      var(--ink);}
-  .crest{display:block; width:200px; height:auto; margin:0 auto 24px;
-    filter:drop-shadow(0 10px 26px rgba(0,0,0,.4))}
-  h1{font-family:'New York',ui-serif,Georgia,'Times New Roman',serif;
-     font-size:clamp(38px,7.6vw,60px); font-weight:600; letter-spacing:.2px;
-     line-height:1.05; font-feature-settings:"liga" 1,"kern" 1}
-  .platform{font-size:13px; font-weight:700; letter-spacing:.28em;
-     text-transform:uppercase; color:var(--gold); margin-bottom:12px}
-  .tagline{margin-top:14px; font-size:clamp(18px,3.4vw,22px); color:var(--gold); font-weight:600}
-  .promise{margin:22px auto 0; max-width:480px; color:var(--cream-dim); font-size:17px}
-  .cta{display:inline-block; margin-top:36px; background:var(--gold); color:#173118;
-    font-weight:800; font-size:17px; padding:15px 34px; border-radius:100px}
-  .cta:hover{text-decoration:none; filter:brightness(1.06)}
-  .cta-sub{margin-top:12px; font-size:14px; color:var(--cream-dim)}
-
-  /* ── Sections ── */
-  section{padding:56px 0; border-top:1px solid var(--hairline)}
-  h2{font-size:15px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
-     color:var(--cream-dim); margin-bottom:26px; text-align:center}
-  .card{background:var(--card); border:1px solid var(--hairline); border-radius:18px;
-    padding:26px 28px; margin-bottom:16px}
-  .card h3{font-size:19px; font-weight:800; margin-bottom:6px}
-  .card p{color:var(--cream-dim); font-size:16px}
-  .card .accent{color:var(--gold)}
-  .gold{color:var(--gold)}
-
-  /* ── Price ── */
-  .price-row{display:flex; gap:16px; flex-wrap:wrap}
-  .price-row .card{flex:1 1 240px; margin-bottom:0}
-  .big{font-size:34px; font-weight:900; margin:2px 0 6px}
-  ul.clean{list-style:none; margin-top:10px}
-  ul.clean li{color:var(--cream-dim); font-size:15.5px; padding:3px 0}
-  ul.clean li::before{content:"— "; color:var(--gold)}
-
-  footer{padding:48px 0 64px; border-top:1px solid var(--hairline);
-    text-align:center; color:var(--cream-dim); font-size:14px}
-
-  /* ── Video showcase ── */
-  .clips{display:flex; gap:22px; justify-content:center; flex-wrap:wrap}
-  .clip{flex:0 1 250px; min-width:170px; text-align:center}
-  #games .clip{flex:0 1 190px}
-  .phone{position:relative; border-radius:30px; overflow:hidden;
-    border:1px solid rgba(193,158,94,.28); background:#000;
-    box-shadow:0 18px 44px rgba(0,0,0,.5), 0 0 0 6px rgba(23,57,31,.9);
-    aspect-ratio:1320/2868; cursor:pointer}
-  .phone video{display:block; width:100%; height:100%; object-fit:cover}
-  .phone .snd{position:absolute; right:12px; bottom:12px; font-size:12px; font-weight:800;
-    letter-spacing:.06em; color:var(--cream); background:rgba(10,26,16,.72);
-    border:1px solid rgba(255,255,255,.14); border-radius:100px; padding:5px 11px;
-    pointer-events:none}
-  .clip .cap{margin-top:14px; font-size:15px; color:var(--cream-dim); line-height:1.4}
-  .clip .cap strong{display:block; color:var(--cream); font-weight:700; font-size:16px; margin-bottom:2px}
-  .clip .cap span{display:block}
-  .clips-note{text-align:center; margin-top:22px; color:var(--cream-dim); font-size:14px}
-
-  /* ── No-ads banner ── */
-  .noads{display:flex; align-items:center; justify-content:center; gap:18px;
-    font-family:'New York',ui-serif,Georgia,'Times New Roman',serif;
-    font-size:clamp(23px,4.6vw,32px); font-weight:600; color:var(--gold);
-    text-align:center; margin:0 0 30px; line-height:1.25}
-  .noads .rule{flex:0 1 90px; min-width:20px; height:1px;
-    background:linear-gradient(90deg,transparent,rgba(193,158,94,.55))}
-  .noads .rule.r{background:linear-gradient(90deg,rgba(193,158,94,.55),transparent)}
-  footer nav{margin-bottom:14px}
-  footer nav a{margin:0 12px; color:var(--cream)}
-  .journal-link{display:grid;grid-template-columns:42% 1fr;align-items:center;text-align:left;
-    gap:clamp(22px,4vw,52px);color:var(--cream)}
-  .journal-link img{display:block;width:100%;height:auto;border-radius:6px}
-  .journal-link strong{display:block;font-size:clamp(1.6rem,3.6vw,2.28rem);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
-  .journal-link span{display:block;font-size:1rem;margin-top:14px;color:#D3DCE0}
-  .journal-link:hover{text-decoration:none}
-  .journal-link:hover strong{text-decoration:underline;text-decoration-thickness:1px}
-  @media(max-width:640px){.journal-link{grid-template-columns:1fr}.landing .wordmark{max-width:100%}}
-</style>
-<link rel="stylesheet" href="/brand.css?v=20261030-3">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preload" href="/media/coast-small.webp" as="image" media="(max-width:740px)" fetchpriority="high">
+<link rel="preload" href="/media/coast.webp" as="image" media="(width > 740px)" fetchpriority="high">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://the14thclub.com/#website",
+      "name": "The 14th Club",
+      "url": "https://the14thclub.com/",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://watchthismove.com/#organization",
+        "name": "Watch This Move LLC",
+        "url": "https://watchthismove.com/"
+      },
+      "about": {
+        "@id": "https://the14thclub.com/#game"
+      }
+    },
+    {
+      "@type": "VideoGame",
+      "@id": "https://the14thclub.com/#game",
+      "name": "The 14th Club",
+      "url": "https://the14thclub.com/",
+      "description": "An iPhone golf game where players swing the phone to drive, chip and putt. The front nine at Laurel Ridge is free, including online matches with a friend.",
+      "genre": "Golf simulation",
+      "gamePlatform": "iPhone",
+      "operatingSystem": "iOS 26 or later",
+      "playMode": [
+        "https://schema.org/SinglePlayer",
+        "https://schema.org/MultiPlayer"
+      ],
+      "image": "https://the14thclub.com/media/swing-your-phone.jpg",
+      "sameAs": "https://apps.apple.com/app/id6805187819",
+      "offers": {
+        "@type": "Offer",
+        "name": "Free download with the front nine at Laurel Ridge",
+        "price": 0,
+        "priceCurrency": "USD",
+        "url": "https://apps.apple.com/app/id6805187819"
+      },
+      "publisher": {
+        "@id": "https://watchthismove.com/#organization"
+      },
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Golf",
+      "downloadUrl": "https://apps.apple.com/app/id6805187819",
+      "screenshot": "https://the14thclub.com/journal/media/three-wood.jpg",
+      "inLanguage": [
+        "en",
+        "ja",
+        "ko",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "pt-BR",
+        "zh-Hans",
+        "zh-Hant"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://the14thclub.com/#page",
+      "url": "https://the14thclub.com/",
+      "name": "The 14th Club | Motion-Controlled Golf Game for iPhone",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://the14thclub.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://the14thclub.com/#game"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://the14thclub.com/media/swing-your-phone.jpg",
+        "width": 1200,
+        "height": 630
+      }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/brand.css?v=20261221">
+<link rel="stylesheet" href="/home.css">
+<script type="module" src="/navigation.js"></script>
+<script type="module" src="/home.js"></script>
 </head>
-<body class="landing">
-<header>
-  <div class="wrap">
-    <h1><img class="wordmark" src="/wordmark.png" alt="The 14th Club" width="480"></h1>
-    <p class="platform">An iPhone exclusive</p>
-    <p class="tagline">Your phone is the club. <em>Really.</em></p>
-    <p class="promise">Grip your phone like a golf club, address the ball, and swing.
-    The 14th Club turns your real motion into ball flight — your swing controls
-    the power, swing left and it starts left. No thumbsticks. No timing bars.
-    Your swing is the controller.</p>
-    <a class="cta" href="https://apps.apple.com/app/id6805187819">Pre-order free on the App&nbsp;Store</a>
-    <p class="cta-sub">iPhone · free to try — play the front nine on us</p>
-    <p class="cta-sub">A <span class="gold">one-time fee</span> unlocks all 16 launch courses and launch modes
-      · no ads · no subscriptions</p>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.5v15l13-7.5z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="apple" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M17.1 12.8c0-2 1.2-3.6 2.8-4.5-1-1.5-2.8-2.4-4.6-2.4-1.8 0-2.8.9-3.9.9-1.1 0-2.5-.9-3.9-.9-2.7 0-5.6 2.3-5.6 6.7 0 2.9 1.4 6.4 3.1 8.6 1 1.3 1.8 1.9 2.9 1.9 1 0 2.1-.8 3.6-.8 1.6 0 2.4.8 3.7.8 1.3 0 2.1-.8 3.2-2.3 1-1.5 1.5-2.6 1.9-3.7-1.9-.8-3.2-2.4-3.2-4.3ZM15.9.6c-1.4.08-2.8.9-3.5 1.8-.8.9-1.3 2.1-1.2 3.4 1.5.1 2.6-.6 3.5-1.6.9-1 1.4-2.3 1.2-3.6Z"/>
+    </symbol>
+  </defs>
+</svg>
+<header class="hero">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="club-nav" aria-label="Main">
+    <a class="club-logo" href="/"><img src="/wordmark-480.webp" alt="The 14th Club home" width="480" height="252"></a>
+    <div class="club-links" id="menu">
+      <a href="/#how">How to play</a>
+      <a href="/#courses">Courses</a>
+      <a href="/#games">Game modes</a>
+      <a href="/journal/">Journal</a>
+      <a href="/support/">Support</a>
+    </div>
+    <div class="nav-actions">
+      <button class="sound" aria-label="Course sounds" title="Course sounds" aria-pressed="false" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 9h4l5-4v14l-5-4H2z"/>
+          <path class="off" d="M16 10l5 5m0-5-5 5"/>
+          <path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/>
+        </svg>
+      </button>
+      <a class="store-link" href="https://apps.apple.com/app/id6805187819">App Store</a>
+      <button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu" hidden></button>
+    </div>
+  </nav>
+  <div class="hero-content">
+    <div class="hero-title">
+      <p class="eyebrow">Golf for iPhone</p>
+      <h1 class="display">Swing your <span>phone.</span></h1>
+    </div>
+    <div class="hero-copy">
+      <p class="pitch">Feel the buzz. Take your shot. Your real swing sets the power and starting line, all the way to the cup.</p>
+      <div class="actions">
+        <a class="pill" href="https://apps.apple.com/app/id6805187819"><svg class="icon" aria-hidden="true"><use href="#apple"/></svg>Play for free</a>
+        <a class="watch" href="/media/gameplay.mp4"><span class="round"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>Watch gameplay</a>
+      </div>
+    </div>
+    <button class="phone" type="button" aria-label="Play shot preview" disabled>
+      <img src="/media/approach.webp" fetchpriority="high" width="560" height="1217" alt="A three-wood approach on the first fairway at Laurel Ridge in The 14th Club.">
+      <video muted playsinline preload="none" aria-hidden="true" width="520" height="1130" src="/media/swing-preview.mp4"></video>
+    </button>
   </div>
+  <div class="hero-foot">
+    <div class="numbers">
+      <a href="/courses/"><b>16</b> courses</a>
+      <a href="#courses"><b>288</b> holes</a>
+      <a href="#price"><b>9</b> free holes</a>
+      <a href="#price"><b>0</b> ads or subscriptions</a>
+    </div>
+  </div>
+  <audio preload="none" loop src="/media/fairway.mp3"></audio>
 </header>
 
-<section id="price">
-  <div class="wrap">
-    <p class="noads"><span class="rule"></span><span>No ads.<br>No subscriptions.</span><span class="rule r"></span></p>
-    <h2>16 launch courses. One-time fee.</h2>
-    <div class="card">
-      <p class="big"><span class="gold">$2.99 in the U.S.</span></p>
-      <p>Unlocks all 16 launch courses and all launch modes and holes.
-      Future courses will be sold separately.
-      No ads. No subscriptions. No coins.</p>
-      <p style="margin-top:12px">Not ready to buy? Play the
-      <span class="gold">unlimited nine-hole demo</span> — the front nine at
-      Laurel Ridge. Free, no timer, no strings, yours to keep.</p>
-    </div>
-  </div>
-</section>
-
-<section id="journal">
-  <div class="wrap">
-    <h2>From the <a href="/journal/">Club Journal</a></h2>
-    <a class="journal-link" href="/journal/iphone-golf-swing/">
-      <img loading="lazy" src="/journal/media/laurel-approach.jpg" width="1600" height="900" alt="The third hole at Laurel Ridge, captured in Unity.">
+<main id="main">
+  <section id="how" class="lesson frame section">
+    <div class="section-head">
       <div>
-        <strong>I turned my iPhone into a golf club</strong>
-        <span>Watch the last two shots of an eagle on Laurel Ridge and find out why the screen goes dark when you swing. <b aria-hidden="true">→</b></span>
+        <p class="eyebrow">How to play</p>
+        <h2 class="display">Your first <em>swing.</em></h2>
       </div>
-    </a>
-  </div>
-</section>
-
-<section id="games">
-  <div class="wrap">
-    <h2>Make every swing count.</h2>
-    <div class="card"><h3>Target Golf</h3><p>Pick your target. Find your swing. See how high you can score.</p></div>
-    <div class="card"><h3>The Dartboard</h3><p>A fresh challenge for your putting touch.</p></div>
-    <div class="card"><h3>Speed Golf</h3><p>Play nine against the clock.</p></div>
-  </div>
-</section>
-
-<section id="how">
-  <div class="wrap">
-    <h2>Learn your swing, don't fight it</h2>
-    <div class="card">
-      <h3>A quick calibration, then it's <span class="accent">your</span> game</h3>
-      <p>Try three swing speeds and keep the one that matches your motion — you
-      can switch any time. From there your swing is the shot: how hard you swing
-      sets the power, where you swing sets the starting line, and the draw/fade
-      dial shapes the curve.</p>
+      <p>The 14th Club is a golf game you play by swinging your iPhone. During <a href="/support/#calibration">calibration</a>, try three swing speeds and keep the one that feels natural.</p>
     </div>
-    <div class="card">
-      <h3>Every shot in the bag</h3>
-      <p>Driver off the tee, towering approaches, chips, flops, splash-outs, and a
-      putting stroke with real pace and break. Wind, lies, and elevation change
-      every decision. Cinematic flyovers preview every hole.</p>
-    </div>
-    <div class="card">
-      <h3>Your clubhouse, your crew</h3>
-      <p>Track scores, putts, driving distances, fairways and greens in regulation.
-      Friends by club code, live 1v1 rounds, and leaderboards. With the full-game
-      unlock, resume standard solo and career rounds from the latest saved checkpoint. No login required to play. A Game Center account
-      is required for online friend play and leaderboard participation.</p>
-    </div>
-  </div>
-</section>
+    <ol class="steps">
+      <li>
+        <img src="/media/swing/gripPhone.webp" loading="lazy" alt="Both hands clasped around an iPhone like a club grip.">
+        <h3>Get a grip</h3>
+        <p>Give yourself room. Choose a club, aim on screen and grip your iPhone firmly in both hands.</p>
+      </li>
+      <li>
+        <img src="/media/swing/golferAddress.webp" loading="lazy" alt="A golfer standing with feet apart and the phone held low.">
+        <h3>Feel the buzz</h3>
+        <p>Lower your hands as if you’re standing over a ball. The screen goes dark. A small buzz means you’re ready.</p>
+      </li>
+      <li>
+        <img src="/media/swing/golferFollowThrough.webp" loading="lazy" alt="The golfer follows through with both hands on the phone.">
+        <h3>Take your shot</h3>
+        <p>Make an easy swing. Your swing sets the power and starting line. For a draw or fade, set the shot dial before you swing.</p>
+      </li>
+    </ol>
+    <a class="inline-link" href="/journal/iphone-golf-swing/">How the game reads your swing <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </section>
 
-<section id="courses">
-  <div class="wrap">
-    <h2>16 launch courses. One-time fee.</h2>
-    <div class="price-row">
-      <div class="card">
-        <h3>Free</h3>
-        <p class="big">Free to try</p>
-        <ul class="clean">
-          <li>Front nine at Laurel Ridge</li>
-          <li>Full guided calibration</li>
-          <li>Lifetime stats</li>
-        </ul>
+  <section id="courses" class="tour section" aria-labelledby="tour-heading">
+    <div class="frame">
+      <div class="tour-heading">
+        <p class="eyebrow">Season one</p>
+        <h2 class="display" id="tour-heading">16 courses. <br><em>288 holes.</em></h2>
       </div>
-      <div class="card">
-        <h3>The Full Game</h3>
-        <p class="big"><span class="gold">$2.99 in the U.S.</span></p>
-        <ul class="clean">
-          <li>All 16 launch courses · 288 holes</li>
-          <li>All launch modes and challenges</li>
-          <li>No ads · no coins · no energy timers</li>
-          <li>No subscription — ever</li>
-        </ul>
+      <div class="postcards" aria-live="polite" aria-atomic="true">
+        <figure class="paper">
+          <div class="course-crop"><img class="course-photo" src="/media/courses/laurelRidge.webp" loading="lazy" width="1024" height="576" alt="In-game view of Laurel Ridge"></div>
+          <figcaption><span>Laurel Ridge</span><small>01 / 16</small></figcaption>
+        </figure>
+        <div class="scorecard" id="scorecard" aria-hidden="true"></div>
+      </div>
+      <div class="tour-info">
+        <p class="course-stats" aria-live="polite">Easy · Par 72 · 6,991 yd</p>
+        <p class="course-note">Pines frame the third green. Clear the pond and leave yourself a putt for birdie on this short par three.</p>
+        <a class="fallback-guide inline-link" href="/courses/">View all 16 course scorecards</a>
+        <div class="course-actions" hidden>
+          <button class="round previous" aria-label="Previous course"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="round next" aria-label="Next course"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="flip inline-link" aria-controls="scorecard" aria-expanded="false">Scorecard</button>
+          <button class="all-courses inline-link" aria-haspopup="dialog">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg>
+            All courses
+          </button>
+        </div>
       </div>
     </div>
-    <p style="margin-top:22px;color:var(--cream-dim);font-size:15.5px">
-      Future courses will be sold separately. Your scorecard is earned, never bought. Play installed, unlocked courses offline. Laurel Ridge is included with the app;
-      other courses need downloading first. Purchases, restores, downloads and online
-      features require an internet connection.</p>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="wrap">
-    <nav>
-      <a href="/journal/">Journal</a>
-      <a href="support/">Support</a>
-      <a href="privacy/">Privacy</a>
-      <a href="mailto:info@watchthismove.com">Contact</a>
-    </nav>
-    <p>© 2026 Watch This Move LLC · The 14th Club is a
-      <a href="https://watchthismove.com">Watch This Move</a> game</p>
-    <p style="margin-top:6px">Sixty seconds of calibration between you and your first pure strike.</p>
-  </div>
+  <section id="games" class="modes section">
+    <img class="scenery" src="/media/laurel.webp" loading="lazy" alt="" width="1672" height="941">
+    <div class="frame">
+      <div>
+        <p class="eyebrow">Game modes</p>
+        <h2 class="display">Who’s <em>up?</em></h2>
+        <details name="mode" id="friends" open>
+          <summary>Online with a friend</summary>
+          <p>Share a club code and play a friend online. You both get unlimited free rounds on Laurel Ridge’s front nine. Each player needs an iPhone and Game Center. <a href="/support/#friends">Set up a match</a></p>
+        </details>
+        <details name="mode">
+          <summary>Pass &amp; Play</summary>
+          <p>Put up to four names on the scorecard and pass one iPhone around the room. Everyone swings for their own shots.</p>
+        </details>
+        <details name="mode">
+          <summary>Solo &amp; Career</summary>
+          <p>Play at your own pace or take on a simulated field across a season of tournaments. Track your drives, greens in regulation and putts. The full game lets you <a href="/support/#resume">resume solo and career rounds</a>.</p>
+        </details>
+        <details name="mode">
+          <summary>Challenges</summary>
+          <p><b>Target Golf</b> puts three rings on the range. Land as close to the center as you can.</p>
+          <p><b>The Dartboard</b> tests your touch on ten greens. Aim on screen and make a small putting stroke. <a href="/journal/putting-pace/">Try a practice putt</a></p>
+          <p><b>Speed Golf</b> gives you nine holes against the clock. Each stroke under par earns 20 seconds. Each stroke over costs 20.</p>
+        </details>
+      </div>
+      <a class="replay" href="/journal/iphone-golf-swing/">
+        <span class="round"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
+        <span>Watch the eagle <small>00:28</small></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="journal frame section" id="journal">
+    <div class="section-head">
+      <h2 class="display">Club <em>Journal.</em></h2>
+      <a class="inline-link" href="/journal/">All stories <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="stories">
+      <a href="/journal/iphone-golf-swing/">
+        <img src="/journal/media/laurel-approach.jpg" loading="lazy" width="1600" height="900" alt="">
+        <span class="eyebrow">From the maker</span>
+        <h3>I turned my iPhone into a golf club</h3>
+      </a>
+      <a href="/journal/pearlwind-gardens/">
+        <img src="/journal/media/pearlwind-18.jpg" loading="lazy" width="1600" height="900" alt="">
+        <span class="eyebrow">Course design</span>
+        <h3>What I kept from an AI sketch of a golf course</h3>
+      </a>
+      <a href="/journal/putting-pace/">
+        <img src="/journal/media/laurel-green.jpg" loading="lazy" width="1600" height="900" alt="">
+        <span class="eyebrow">On the green</span>
+        <h3>Why a 15-foot putt gets 17 feet of roll</h3>
+      </a>
+    </div>
+  </section>
+
+  <section class="pricing section" id="price">
+    <img class="scenery" src="/media/pearlwind.webp" loading="lazy" alt="" width="1672" height="941">
+    <div class="frame">
+      <div>
+        <p class="eyebrow">Only on iPhone</p>
+        <h2 class="display">The first nine <br>are <em>on us.</em></h2>
+        <a class="pill" href="https://apps.apple.com/app/id6805187819"><svg class="icon" aria-hidden="true"><use href="#apple"/></svg>Get it on the App Store</a>
+        <p class="requirement">Requires iOS 26 or later</p>
+      </div>
+      <div class="offer">
+        <h3>Laurel Ridge <span>Free</span></h3>
+        <p>Play the front nine as often as you like, solo or online with a friend. Includes guided calibration and lifetime stats.</p>
+        <h3>Full game <span>$2.99 <small>US</small></span></h3>
+        <p>One purchase unlocks all 16 Season One courses, all launch modes and challenges, plus saves for solo and career rounds.</p>
+        <p>Future courses are sold separately. <a href="/support/#offline">Play offline</a> on installed, unlocked courses. Purchases, restores, downloads and online play require an internet connection.</p>
+        <strong>No ads. No subscriptions. Ever.</strong>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="club-footer">
+  <a class="club-logo" href="/"><img src="/wordmark-480.webp" alt="The 14th Club home" width="480" height="252"></a>
+  <nav aria-label="Footer">
+    <a href="/courses/">Course guide</a>
+    <a href="/journal/">Journal</a>
+    <a href="/support/">Support</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="mailto:info@watchthismove.com">Contact</a>
+  </nav>
+  <p>© 2026 <a href="https://watchthismove.com/">Watch This Move</a> LLC</p>
 </footer>
-
+<dialog id="movie" aria-label="The 14th Club gameplay">
+  <button class="round dismiss" aria-label="Close video"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+  <video playsinline controls preload="none" width="664" height="1440">
+    <source src="/media/gameplay.mp4" type="video/mp4">
+    <track kind="captions" src="/media/gameplay.vtt" srclang="en" label="English">
+  </video>
+</dialog>
+<dialog id="catalog" aria-labelledby="all-heading">
+  <div class="catalog-head">
+    <h2 id="all-heading">All courses</h2>
+    <button class="round dismiss" aria-label="Close course list"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="catalog-grid"></div>
+  <a class="catalog-link inline-link" href="/courses/">Compare all 16 scorecards →</a>
+</dialog>
 </body>
 </html>

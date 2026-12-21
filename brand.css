@@ -1,80 +1,200 @@
-/* The approved clubhouse identity. Fonts are self-hosted, including on privacy. */
-@font-face{font-family:Bodoni;src:url('./fonts/BodoniModa-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
-@font-face{font-family:Bodoni;src:url('./fonts/BodoniModa-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:Bodoni;src:url('./fonts/BodoniModa-MediumItalic.ttf') format('truetype');font-weight:500;font-style:italic;font-display:swap}
-@font-face{font-family:Archivo;src:url('./fonts/Archivo-Medium.ttf') format('truetype');font-weight:400 500;font-display:swap}
-@font-face{font-family:Archivo;src:url('./fonts/Archivo-SemiBold.ttf') format('truetype');font-weight:600 900;font-display:swap}
-:root{color-scheme:dark;--ink:#142C38;--cream:#F4EFE2;--cream-dim:rgba(244,239,226,.8);--gold:#C19E5E;--moss:#243F50;--card:#243F50;--hairline:rgba(193,158,94,.35)}
-body{background:var(--ink);color:var(--cream);font-family:Archivo,system-ui,sans-serif;overflow-wrap:break-word}
-h1,h2,h3,.brand,.noads{font-family:Bodoni,Georgia,serif;font-weight:500;letter-spacing:0;text-transform:none;color:var(--cream)}
-h1{font-size:clamp(2.25rem,6vw,3.5rem);line-height:1.15}
-h2{font-size:1.8rem;line-height:1.25}
-.card h3{font-size:1.65rem;font-weight:500;line-height:1.3}
-a{color:var(--gold);text-underline-offset:4px}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #E0C387;outline-offset:5px}
-.cta,.error-page a.home,a.action,button{background:var(--moss);border:1px solid var(--gold);border-radius:10px;color:var(--cream);font:500 1.35rem/1.3 Bodoni,Georgia,serif;min-height:48px}
-.cta:hover,a.action:hover,button:hover,a.home:hover{filter:brightness(1.12)}
-.card,.contact,.tldr{border:1px solid var(--hairline);border-radius:12px;background:var(--card)}
-.home,.hint,#copy-status,.label,footer a{color:var(--cream-dim)}
-details p{font-size:1rem}
-summary{font-weight:500;min-height:44px;align-content:center}
-#name{color:var(--gold)}
-#store,button{background:var(--ink);border-color:var(--gold);color:var(--cream)}
-.brand{font-size:1.6rem}
-.brand img{border-radius:10px}
-.landing .wrap{max-width:960px}
-.landing header{position:relative;isolation:isolate;padding:64px 0 64px;background:var(--ink)}
-.landing header::before{content:'';position:absolute;z-index:-1;inset:0 0 auto;height:620px;background:linear-gradient(180deg,rgba(20,44,56,.48),rgba(20,44,56,.5) 45%,rgba(20,44,56,.12) 64%,#142C38 100%),url('./media/clubhouse-mountains.jpg?v=20261030') center 54%/cover no-repeat}
-.landing .crest{width:156px;margin-bottom:16px;filter:url(#clubhouse-crest) drop-shadow(0 4px 18px rgba(20,44,56,.4))}
-.landing h1{font-size:clamp(2.5rem,6.7vw,5rem);font-weight:700;text-shadow:0 3px 24px rgba(20,44,56,.7)}
-.landing .platform{display:flex;align-items:center;justify-content:center;gap:20px;font-size:.875rem;letter-spacing:.18em;color:var(--cream);margin:20px 0 0;text-shadow:0 2px 8px #142C38}
-.landing .platform::before,.landing .platform::after{content:'';height:1px;width:64px;background:#E0C387}
-.landing .tagline{margin:180px auto 0;font:500 clamp(2.1rem,5vw,3.5rem)/1.15 Bodoni,Georgia,serif;max-width:780px;color:var(--cream)}
-.landing .tagline em{font-weight:500}
-.landing .promise{max-width:600px;font-size:1.0625rem}
-.landing .cta{margin-top:28px;padding:17px 32px}
-.landing section{padding:64px 0}
-.landing h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:32px}
-.landing .card{padding:28px 32px}
-.landing #how .card{background:transparent;border-width:0 0 1px;border-radius:0;padding:24px 0}
-.landing #how .card:last-child{border-bottom:0}
-.landing .noads{font-weight:500;color:var(--cream)}
-.landing .noads .rule,.landing .noads .rule.r{background:var(--gold)}
-.landing .big{font-family:Archivo,system-ui,sans-serif;font-weight:600;font-variant-numeric:tabular-nums}
-.landing .phone{border-color:var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.2)}
-.landing .phone .snd{font-size:.875rem;background:rgba(20,44,56,.9)}
-.landing footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0}
-.landing footer nav a{display:inline-flex;align-items:center;min-height:44px}
-@media(max-width:600px){
-  .landing header{padding-top:40px}
-  .landing header::before{height:530px}
-  .landing .crest{width:132px}
-  .landing .tagline{margin-top:155px}
-  .landing .platform{font-size:.75rem;gap:12px}
-  .landing .platform::before,.landing .platform::after{width:40px}
-  .landing section{padding:44px 0}
-  .landing .card{padding:24px}
-  .landing .clips{gap:28px}
-  .landing .clip,.landing #games .clip{flex:0 1 250px}
+/* Shared by the static site. Keep type, sound and artwork on this origin. */
+@font-face {
+  font-family: Archivo;
+  src: url('/fonts/Archivo-Medium.ttf') format('truetype');
+  font-weight: 400 500;
+  font-display: swap;
 }
-
-/* Current app identity: white wordmark, navy surfaces, Archivo and ivory actions. */
-@font-face{font-family:Archivo;src:url('./fonts/Archivo-Bold.ttf') format('truetype');font-weight:700 900;font-display:swap}
-body{font-weight:600}
-h1,h2,h3,.brand,.noads,.card h3{font-family:Archivo,system-ui,sans-serif;font-weight:700;letter-spacing:normal}
-.cta,.error-page a.home,a.action,button{font:700 1rem/1.4 Archivo,system-ui,sans-serif;border-radius:999px;background:var(--cream);color:var(--ink);border-color:#526777}
-.brand-link{display:inline-block;margin-bottom:20px}
-.brand-link img,.brand img{width:220px;max-width:100%;height:auto;border-radius:0}
-.wordmark{display:block;width:min(100%,480px);height:auto;margin:0 auto}
-.error-page .wordmark{width:240px;margin-bottom:36px}
-.error-page{background:var(--ink)}
-.landing header{padding-top:72px}
-.landing header::before{height:700px;background:linear-gradient(180deg,rgba(20,44,56,.35),rgba(20,44,56,.25) 40%,#142C38 100%),url('./media/clubhouse-mountains.jpg?v=20261030') center/cover no-repeat}
-.landing .tagline{margin-top:110px;font:700 clamp(2rem,5vw,3.5rem)/1.15 Archivo,system-ui,sans-serif}
-.landing .tagline em{font-style:normal;font-weight:700}
-.landing .platform{letter-spacing:.12em}
-.landing .promise{color:#D3DCE0;line-height:1.75}
-.landing .cta{background:var(--cream);color:var(--ink)}
-.landing .noads{font-family:Archivo,system-ui,sans-serif;font-weight:700}
-.landing .card{background:#243F50;border-color:#526777}
-@media(max-width:600px){.landing header{padding-top:48px}.landing .wordmark{width:310px}.landing .tagline{margin-top:100px}.landing header::before{height:620px}}
+@font-face {
+  font-family: Archivo;
+  src: url('/fonts/Archivo-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Archivo;
+  src: url('/fonts/Archivo-Bold.ttf') format('truetype');
+  font-weight: 700 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Bodoni;
+  src: url('/fonts/BodoniModa-MediumItalic.ttf') format('truetype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --ink: #0b2530;
+  --deep: #071c25;
+  --card: #153543;
+  --cream: #fff8e9;
+  --quiet: #c4d4d8;
+  --accent: #d5f58c;
+  --rule: rgb(204 226 228 / .23);
+  --edge: clamp(22px, 5vw, 96px);
+  --serif: italic 500 1em/1 Bodoni, Georgia, serif;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, figure { margin: 0 }
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font: 400 1rem/1.55 Archivo, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3 { font-weight: 700; line-height: 1.06; letter-spacing: -.045em; word-spacing: .04em; text-wrap: balance }
+img, video { display: block; max-width: 100%; height: auto }
+svg { display: block }
+a { color: inherit; text-underline-offset: .24em; text-decoration-thickness: 1px }
+a:hover { color: var(--accent) }
+button {
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+  background: none;
+  border-radius: 0;
+  padding: 0;
+  font: inherit;
+}
+button, summary, a { touch-action: manipulation }
+[hidden] { display: none !important }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px }
+::selection { background: var(--accent); color: var(--deep) }
+.skip-link { position: absolute; z-index: 10; left: 12px; top: 12px; padding: 12px 20px; background: var(--deep) }
+.skip-link:not(:focus) { clip-path: inset(100%) }
+.icon { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; flex: none }
+.pill, .round, .store-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7em;
+  min-height: 46px;
+  padding: .65em 1.4em;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid rgb(255 248 233 / .64);
+  border-radius: 50px;
+  transition: background .2s, color .2s, border-color .2s, transform .2s;
+}
+.round { border-radius: 50%; padding: 0; width: 48px; height: 48px; flex: none }
+.pill { background: var(--accent); color: var(--deep); min-height: 58px; font-size: 1.105rem; border-color: transparent }
+.pill:hover { background: var(--cream); color: var(--deep); transform: translateY(-2px) }
+.round:hover, .store-link:hover { background: var(--cream); color: var(--deep); border-color: var(--cream) }
+.round:active, .pill:active { transform: scale(.97) }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.eyebrow::before { content: ''; width: 38px; height: 1px; background: currentColor }
+.display { font-size: clamp(2.6rem, 5.2vw, 5.65rem); line-height: 1.04; letter-spacing: -.055em; word-spacing: .06em }
+.display em { font-style: normal; color: var(--accent) }
+.eyebrow + .display { margin-top: 19px }
+.inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 9px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--accent);
+  text-decoration: none;
+}
+.inline-link svg { transition: transform .25s }
+.inline-link:hover svg { transform: translateX(4px) }
+.club-nav, .club-footer {
+  width: min(calc(100% - 2 * var(--edge)), 1750px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  font-weight: 600;
+}
+.club-nav {
+  position: relative;
+  z-index: 3;
+  min-height: clamp(94px, 8.2vw, 130px);
+  font-size: clamp(.93rem, 1.12vw, 1.12rem);
+}
+.club-nav a, .club-footer a { text-decoration: none }
+.club-logo { flex: none; width: clamp(122px, 10.2vw, 166px); margin-left: -.6vw }
+.club-logo img { width: 100% }
+.club-links, .nav-actions, .club-footer nav { display: flex; align-items: center }
+.club-links { gap: clamp(22px, 3.1vw, 56px) }
+.club-links a, .club-footer nav a { padding-block: 12px }
+.club-links a:is(:hover, [aria-current]) { text-decoration: underline; text-underline-offset: .5em; text-decoration-color: var(--accent) }
+.nav-actions { gap: 14px }
+.store-link { white-space: nowrap; font-size: .94rem; font-weight: 600 }
+.store-link::after { content: '↗'; font: 1.23rem/1 system-ui }
+.menu-toggle { display: none }
+.club-footer { padding-block: 48px; font-size: .94rem; flex-wrap: wrap; border-top: 1px solid var(--rule) }
+.club-footer nav { gap: 0 28px; flex-wrap: wrap }
+.club-footer p { color: var(--quiet); font-weight: 400; font-size: .865rem }
+.club-footer p a { text-decoration: underline }
+@media (max-width: 900px) {
+  .club-nav { min-height: 82px; gap: 8px; flex-wrap: wrap }
+  .club-logo { width: 112px; margin-left: -6px }
+  .nav-actions { gap: 8px }
+  .store-link { padding: 8px 16px; font-size: .88rem; min-height: 44px }
+  .club-links { order: 1; width: 100%; flex-wrap: wrap; gap: 0 20px; padding-bottom: 12px }
+  .menu-toggle {
+    display: grid;
+    place-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -9px;
+    gap: 6px;
+  }
+  .menu-toggle::before, .menu-toggle::after {
+    content: '';
+    width: 23px;
+    height: 2px;
+    background: currentColor;
+    transition: transform .24s;
+  }
+  .menu-toggle[aria-expanded=true]::before { transform: translateY(4px) rotate(45deg) }
+  .menu-toggle[aria-expanded=true]::after { transform: translateY(-4px) rotate(-45deg) }
+  .club-nav:has(.menu-toggle:not([hidden])) .club-links {
+    position: absolute;
+    flex-direction: column;
+    align-items: stretch;
+    top: 100%;
+    background: var(--deep);
+    padding: 12px 24px;
+    border: 1px solid var(--rule);
+    box-shadow: 0 16px 50px #03101669;
+    max-height: calc(100svh - 96px);
+    overflow: auto;
+    font-size: 1.2rem;
+  }
+  .club-nav:has(.menu-toggle:not([hidden])[aria-expanded=false]) .club-links { display: none }
+  .club-links a + a { border-top: 1px solid var(--rule) }
+  .club-footer { flex-direction: column; align-items: flex-start; gap: 18px; padding-block: 32px }
+}
+@media (max-width: 480px) {
+  .club-nav { min-height: 74px }
+  .club-logo { width: 100px }
+  .nav-actions { gap: 3px }
+  .store-link { font-size: .83rem; gap: 6px; padding-inline: 12px }
+  .round { width: 44px; height: 44px; min-height: 44px }
+  .eyebrow { font-size: .69rem; gap: 11px }
+  .eyebrow::before { width: 28px }
+  .club-footer nav { gap: 0 21px }
+}
+@media (max-width: 360px) {
+  .club-logo { width: 88px }
+  .store-link::after { display: none }
+  .store-link { padding-inline: 10px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important }
+}

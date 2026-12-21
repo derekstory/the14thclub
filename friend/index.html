@@ -8,36 +8,13 @@
   <title>Add a friend — The 14th Club</title>
   <meta name="description" content="Add a friend in The 14th Club and play golf together.">
   <link rel="icon" href="../icon.png?v=20261030">
-  <style>
-    :root { color-scheme: dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#142C38; color:#F4EFE2; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100svh; padding: max(32px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom)); display:grid; place-items:center; }
-    main { width:100%; max-width:460px; }
-    .brand { display:flex; align-items:center; gap:14px; color:#F4EFE2; text-decoration:none; font-family:Georgia,serif; font-size:1.4rem; margin-bottom:36px; }
-    .brand img { width:54px; height:54px; border-radius:12px; }
-    h1 { font-family:Georgia,serif; font-size:clamp(2rem,8vw,2.8rem); line-height:1.1; font-weight:500; margin:0 0 20px; }
-    p { line-height:1.6; font-size:1rem; margin:14px 0; }
-    #name { color:#C19E5E; font-size:1.4rem; overflow-wrap:anywhere; white-space:pre-wrap; }
-    .card { background:#243F50; padding:24px; border-radius:16px; margin:24px 0; }
-    .label { margin:0 0 12px; color:#d1d8ce; }
-    #code { display:block; font-family:ui-monospace,monospace; font-size:clamp(1.45rem,6vw,2rem); letter-spacing:.12em; overflow-wrap:anywhere; user-select:all; }
-    a.action, button { display:block; width:100%; text-align:center; padding:16px; border-radius:12px; font:600 1rem/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; cursor:pointer; text-decoration:none; }
-    .action { background:#C19E5E; color:#173118; margin-top:16px; }
-    button { margin-top:18px; border:1px solid #738373; background:transparent; color:#F4EFE2; }
-    #store { background:transparent; border:1px solid #738373; color:#F4EFE2; }
-    :focus-visible { outline:3px solid #C19E5E; outline-offset:5px; }
-    .hint, #copy-status { color:#d1d8ce; font-size:.95rem; }
-    #copy-status:empty { display:none; }
-    [hidden] { display:none !important; }
-    footer { margin-top:32px; }
-    footer a { color:#d1d8ce; text-underline-offset:4px; }
-  </style>
-  <script type="module" src="./friend.js"></script>
-<link rel="stylesheet" href="../brand.css?v=20261030-2">
+  <link rel="stylesheet" href="/brand.css?v=20261221">
+  <link rel="stylesheet" href="/pages.css">
+  <script type="module" src="./friend.js?v=20261221"></script>
 </head>
-<body>
+<body class="friend">
 <main>
-  <a class="brand brand-link" href="../"><img src="../wordmark.png" alt="The 14th Club" width="220"></a>
+  <a class="club-logo" href="/"><img src="/wordmark-480.webp" alt="The 14th Club" width="480" height="252"></a>
   <h1 data-copy="title">Add a friend</h1>
   <p id="name" hidden></p>
   <p id="intro" data-copy="intro">Open the game to review this friend request.</p>
@@ -45,14 +22,14 @@
     <div class="card">
       <p class="label" data-copy="code">Friend code</p>
       <strong id="code"></strong>
-      <button id="copy" type="button" data-copy="copy">Copy code</button>
+      <button class="store-link" id="copy" type="button" data-copy="copy">Copy code</button>
       <p id="copy-status" role="status" aria-live="polite"></p>
     </div>
-    <a id="open" class="action" data-copy="open">Open The 14th Club</a>
+    <a id="open" class="pill" data-copy="open">Open The 14th Club</a>
     <p class="hint" data-copy="install">After installing, tap your original link again or enter this code in Friends.</p>
   </div>
-  <a id="store" class="action" href="https://apps.apple.com/app/id6805187819" rel="noreferrer" data-copy="store" hidden>View on the App Store</a>
-  <p id="prelaunch" class="hint" data-copy="prelaunch">Coming soon to the App Store. Already have the game? You can open it above.</p>
+  <a id="store" class="pill" href="https://apps.apple.com/app/id6805187819" rel="noreferrer" data-copy="store" hidden>View on the App Store</a>
+  <p id="prelaunch" class="hint" hidden data-copy="prelaunch">Coming soon to the App Store. Already have the game? You can open it above.</p>
   <noscript><p>Enable JavaScript to view the friend code and open the game.</p></noscript>
   <footer><a href="../support/" data-copy="support">Support</a></footer>
 </main>

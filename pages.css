@@ -1,0 +1,107 @@
+/* Support and privacy share one readable column and a short navigation rail. */
+.sheet { width: min(100% - 2 * var(--edge), 1120px); margin-inline: auto }
+.page-head { padding-block: clamp(56px, 7.5vw, 116px) }
+.support .page-head { background: linear-gradient(90deg, #041b29f5 5%, #081d2c9c 48%, #06182310), url('/media/laurel.webp') 0 51% / 140% auto }
+.privacy .page-head { background: #153843 url('/media/contours.svg') no-repeat right 42% / 62% auto }
+.date { margin-top: 20px; color: var(--quiet) }
+.columns {
+  display: grid;
+  grid-template-columns: minmax(225px, 26%) 1fr;
+  gap: min(9vw, 138px);
+  align-items: start;
+  padding-block: clamp(45px, 6vw, 100px) 88px;
+  font-size: 1.09rem;
+  line-height: 1.67;
+  color: #d8e3e6;
+}
+.columns :is(h2, h3, strong, summary) { color: var(--cream) }
+.columns h2 { font-size: clamp(1.68rem, 2.32vw, 2.12rem); letter-spacing: -.03em; margin-bottom: 24px; line-height: 1.18 }
+.columns a { color: var(--accent) }
+.columns a:hover { color: white }
+.contact p { margin-block: 1em; color: var(--quiet) }
+.contact a { font-weight: 600 }
+.contact a + p { font-size: .94rem }
+.answers details { border-top: 1px solid var(--rule); scroll-margin-top: 40px }
+.answers details:last-child { border-bottom: 1px solid var(--rule) }
+.answers details:target { border-color: var(--accent) }
+.answers summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(1.18rem, 1.56vw, 1.4rem);
+  line-height: 1.34;
+  letter-spacing: -.018em;
+  padding-block: 23px;
+  font-weight: 600;
+}
+.answers summary::-webkit-details-marker { display: none }
+.answers summary::after { content: '+'; flex: none; color: var(--accent); font-size: 1.45em; font-weight: 400 }
+.answers [open] summary::after { content: '−' }
+.answers summary:hover { color: var(--accent) }
+.answers p { margin-bottom: 24px }
+.contents strong { display: block; font-size: 1.3rem }
+.contents ul { list-style: none; padding: 0; margin: 15px 0 0 }
+.contents a { display: inline-block; padding-block: 8px; text-decoration: none; color: var(--quiet) }
+.contents a:hover { text-decoration: underline; color: var(--accent) }
+.policy h2 { margin-top: 2em; padding-top: 1.4em; border-top: 1px solid var(--rule); scroll-margin-top: 20px }
+.policy h3 { margin: 1.67em 0 .6em; font-size: 1.35rem; letter-spacing: -.015em; line-height: 1.3 }
+.policy p, .policy li { margin-bottom: .87em }
+.policy ul { padding-left: 1.2em }
+.policy li::marker { color: var(--accent) }
+.tldr strong { font-size: 1.7rem; line-height: 1.3; letter-spacing: -.025em }
+.tldr li { margin-bottom: .5em }
+@media (min-width: 801px) and (min-height: 660px) {
+  .contents, .contact { position: sticky; top: 36px }
+}
+@media (max-width: 800px) {
+  .columns { grid-template-columns: 1fr; font-size: 1.025rem; padding-bottom: 52px; gap: 42px }
+  .support .page-head { background-size: cover; background-image: linear-gradient(90deg,#041b29eb,#081d2c9e 73%,#0618233d), url('/media/laurel.webp') }
+  .contact h2 { margin-bottom: 10px }
+  .contact p { margin-block: .6em }
+  .contents ul { display: flex; flex-wrap: wrap; gap: 0 22px }
+  .contents a { color: var(--accent); text-decoration: underline; font-size: .97rem }
+  .policy h2 { margin-top: 1.6em; padding-top: 1.15em }
+  .answers summary { padding-block: 17px }
+}
+
+/* Keep invitations self-contained so the language of every action follows the invite. */
+.friend {
+  min-height: 100svh;
+  padding: max(26px, env(safe-area-inset-top)) 23px max(26px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#041922ad, var(--ink) min(52vh, 460px)), url('/media/sorairo.webp') center top / max(100%, 118vh) auto no-repeat, var(--ink);
+}
+.friend main { width: min(100%, 430px); text-align: center; min-width: 0 }
+.friend .club-logo { display: block; width: 156px; margin: 0 auto 32px }
+.friend h1 { font-size: clamp(2rem, 6vw, 2.75rem); line-height: 1.15; letter-spacing: -.03em }
+.friend p { margin-block: 14px; font-size: 1.08rem }
+.friend #name { font-size: 1.5rem; color: var(--accent); white-space: pre-wrap }
+.friend .card { border-block: 1px solid var(--rule); margin-block: 24px; padding: 25px 0 }
+.friend .label { margin-top: 0; color: var(--quiet) }
+#code { font-size: 2rem; letter-spacing: .08em; user-select: all; display: block }
+#copy { margin-top: 22px }
+#copy::after, #copy-status:empty { display: none }
+.friend .pill { width: 100%; padding: 14px; font-size: 1.04rem }
+.friend .hint, .friend footer { font-size: .94rem; color: var(--quiet) }
+.friend #store { color: var(--cream); background: transparent; border-color: var(--rule) }
+.friend #store:hover { color: var(--accent); border-color: currentColor }
+.friend footer { padding: 26px 0 6px }
+.friend footer a { padding: 14px }
+.lost {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  background: linear-gradient(90deg,#061b25da,#051b26a8 35%,transparent 77%),
+    linear-gradient(#031a27c4,transparent 40%,#041721b3), url('/media/pearlwind.webp') center / cover;
+}
+.lost main { margin-block: auto; padding-block: 40px 110px }
+.lost h1 { font-size: clamp(3rem, 7vw, 7rem) }
+.lost h1 + p { margin-block: 24px 36px; font-size: 1.2rem; max-width: 26em; text-wrap: pretty }
+@media (max-width: 650px) {
+  .lost { background-image: linear-gradient(#041721c2, #04172142 30%, #041721eb 75%), url('/media/pearlwind.webp') }
+  .lost main { padding-block: 190px 55px }
+}

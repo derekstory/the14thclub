@@ -1,10 +1,60 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://the14thclub.com/</loc></url>
-  <url><loc>https://the14thclub.com/journal/</loc></url>
-  <url><loc>https://the14thclub.com/journal/iphone-golf-swing/</loc></url>
-  <url><loc>https://the14thclub.com/journal/pearlwind-gardens/</loc></url>
-  <url><loc>https://the14thclub.com/journal/putting-pace/</loc></url>
-  <url><loc>https://the14thclub.com/support/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://the14thclub.com/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://the14thclub.com/media/swing-your-phone.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://the14thclub.com/courses/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://the14thclub.com/media/courses/laurelRidge.webp</image:loc></image:image>
+    <image:image><image:loc>https://the14thclub.com/media/courses/marshlandReach.webp</image:loc></image:image>
+    <image:image><image:loc>https://the14thclub.com/media/courses/moonwake.webp</image:loc></image:image>
+    <image:image><image:loc>https://the14thclub.com/media/courses/sorairoValley.webp</image:loc></image:image>
+    <image:image><image:loc>https://the14thclub.com/media/courses/sunreach.webp</image:loc></image:image>
+    <image:image><image:loc>https://the14thclub.com/media/courses/pearlwindGardens.webp</image:loc></image:image>
+    <image:image><image:loc>https://the14thclub.com/media/courses/sableTide.webp</image:loc></image:image>
+    <image:image><image:loc>https://the14thclub.com/media/courses/silverglass.webp</image:loc></image:image>
+    <image:image><image:loc>https://the14thclub.com/media/courses/northstrand.webp</image:loc></image:image>
+    <image:image><image:loc>https://the14thclub.com/media/courses/saffronSpires.webp</image:loc></image:image>
+    <image:image><image:loc>https://the14thclub.com/media/courses/prismHollow.webp</image:loc></image:image>
+    <image:image><image:loc>https://the14thclub.com/media/courses/crownmere.webp</image:loc></image:image>
+    <image:image><image:loc>https://the14thclub.com/media/courses/auroraCascade.webp</image:loc></image:image>
+    <image:image><image:loc>https://the14thclub.com/media/courses/calderaFalls.webp</image:loc></image:image>
+    <image:image><image:loc>https://the14thclub.com/media/courses/tempestHead.webp</image:loc></image:image>
+    <image:image><image:loc>https://the14thclub.com/media/courses/cloudbreakRidge.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://the14thclub.com/journal/</loc>
+    <image:image><image:loc>https://the14thclub.com/journal/media/sorairo-lake.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://the14thclub.com/journal/iphone-golf-swing/</loc>
+    <image:image><image:loc>https://the14thclub.com/journal/media/laurel-approach.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://the14thclub.com/journal/media/three-wood.jpg</video:thumbnail_loc>
+      <video:title>A three-wood and an eagle putt in The 14th Club for iPhone</video:title>
+      <video:description>On the first hole at Laurel Ridge, a three-wood from 228 yards leaves a five-foot putt for eagle. Both shots are played by swinging the iPhone.</video:description>
+      <video:content_loc>https://the14thclub.com/journal/media/laurel-ridge-eagle.mp4</video:content_loc>
+      <video:duration>28</video:duration>
+      <video:publication_date>2026-12-14T21:34:25-05:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://the14thclub.com/journal/pearlwind-gardens/</loc>
+    <image:image><image:loc>https://the14thclub.com/journal/media/pearlwind-18.jpg</image:loc></image:image>
+    <image:image><image:loc>https://the14thclub.com/journal/media/pearlwind-17.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://the14thclub.com/journal/putting-pace/</loc>
+    <image:image><image:loc>https://the14thclub.com/journal/media/laurel-green.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://the14thclub.com/support/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
   <url><loc>https://the14thclub.com/privacy/</loc></url>
 </urlset>

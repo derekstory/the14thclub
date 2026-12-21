@@ -1,0 +1,512 @@
+/* The Swing */
+.hero {
+  --coast: url('/media/coast.webp');
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: min(100svh, 1200px);
+  overflow: clip;
+  background:
+    linear-gradient(90deg, #0a1d2cea, #0a1c2cbe 36%, #09203310 70%),
+    linear-gradient(0deg, #071a28de, transparent 50%, #071a28aa),
+    var(--deep) var(--coast) center 14% / cover;
+}
+.sound {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.sound[aria-pressed=true] .off, .sound[aria-pressed=false] .on { display: none }
+.sound[aria-pressed=true], .sound:hover { color: var(--accent) }
+.frame { width: min(85%, 1460px); margin-inline: auto }
+.hero-content, .hero-foot {
+  width: min(calc(100% - 2 * var(--edge)), 1750px);
+  margin-inline: auto;
+}
+.hero-content {
+  display: grid;
+  grid-template-columns: 61% 39%;
+  grid-template-rows: auto auto;
+  align-content: center;
+  position: relative;
+  padding-block: clamp(38px, 5svh, 80px);
+}
+.hero-copy { grid-column: 1 }
+.hero h1 {
+  font-size: clamp(4rem, min(10.1vw, 17.3svh), 12.1rem);
+  margin: .16em 0 0 -.046em;
+  line-height: .89;
+  letter-spacing: -.065em;
+  word-spacing: .075em;
+  text-wrap: wrap;
+}
+.hero h1 span { display: block; color: var(--accent) }
+.pitch {
+  font-size: clamp(1.13rem, 1.47vw, 1.62rem);
+  line-height: 1.48;
+  margin-top: 1.56em;
+  text-wrap: balance;
+  max-width: min(25em, 94%);
+}
+.actions, .watch, .numbers, .numbers a, .course-actions {
+  display: flex;
+  align-items: center;
+}
+.actions { gap: 30px; margin-top: clamp(28px, 2.8vw, 50px) }
+.pill .icon { width: 25px; height: 25px; margin: -4px 0 0 -3px }
+.watch { font-size: 1.06rem; font-weight: 600; text-decoration: none; gap: 14px }
+.watch:hover .round, .replay:hover .round { background: var(--cream); color: var(--ink) }
+.phone {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  justify-self: center;
+  position: absolute;
+  width: min(21vw, 33svh, 390px);
+  aspect-ratio: 390 / 844;
+  border: clamp(5px, .7vw, 12px) solid #0a0a0b;
+  border-radius: 16.5% / 7.62%;
+  background: black;
+  box-shadow: 0 0 0 1px #555, 0 0 0 3px #ccc, -1px 1px 0 5px #636469, -2px 1px 0 7px #26272a, -22px 40px 48px #06192380;
+  transform: perspective(1400px) rotateY(-17deg) rotateZ(12deg);
+  transition: transform .55s cubic-bezier(.2,.6,.3,1);
+}
+.phone img, .phone video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 14.5% / 6.6%;
+  object-fit: cover;
+}
+.phone video { opacity: 0; transition: opacity .36s }
+.phone.playing video { opacity: 1 }
+.phone::after {
+  content: '';
+  position: absolute;
+  left: 35%;
+  top: 1.9%;
+  height: 4%;
+  width: 30%;
+  border-radius: 30px;
+  background: #050507;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .phone:hover { transform: perspective(1400px) rotateY(-10deg) rotateZ(6deg) }
+}
+.numbers {
+  width: min(59%, 840px);
+  min-height: clamp(90px, 10.3svh, 118px);
+  justify-content: space-between;
+  border-top: 1px solid #ffffff4a;
+  font-size: clamp(.875rem, 1.05vw, 1.1rem);
+}
+.numbers a { gap: 10px; min-height: 44px; text-decoration: none; font-weight: 600 }
+.numbers b { font-size: clamp(1.5rem, 1.77vw, 2.125rem); letter-spacing: -.04em }
+.course-actions { gap: 10px }
+.previous svg { transform: rotate(180deg) }
+
+/* Swing lesson */
+.section { padding-block: clamp(78px, 8.4vw, 155px) }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px }
+.section-head > p, .steps p, .modes details p, .tour-info p, .offer p {
+  font-size: clamp(1.045rem, 1.28vw, 1.32rem);
+  line-height: 1.58;
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+.section-head > p { max-width: min(39%, 25em) }
+.section p a { color: var(--cream); text-decoration-color: var(--accent) }
+.section p a:hover { color: var(--accent) }
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0;
+  margin: clamp(48px, 4.3vw, 76px) 0 0;
+  gap: clamp(32px, 5.5vw, 92px);
+  counter-reset: step;
+  list-style: none;
+}
+.steps li { counter-increment: step }
+.steps img {
+  height: clamp(195px, 20vw, 320px);
+  width: 100%;
+  object-fit: contain;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 25px;
+  background: radial-gradient(ellipse at bottom, #31546082, transparent 67%);
+}
+.steps li:first-child img { padding-block: 18px; mask-image: linear-gradient(transparent 5%, black 12%) }
+.steps h3, .stories h3, .offer h3 {
+  font-size: clamp(1.5rem, 2.06vw, 2.2rem);
+  line-height: 1.16;
+  letter-spacing: -.035em;
+}
+.steps h3::before { content: counter(step, decimal-leading-zero); font-weight: 600; font-size: .68em; margin-right: .65em; color: var(--accent) }
+.steps p { margin-top: 14px }
+.lesson > a { margin-top: 38px }
+
+/* Course postcards */
+.tour {
+  background: #133841 url('/media/contours.svg') no-repeat right center / auto 125%;
+  overflow: hidden;
+}
+.tour .frame {
+  display: grid;
+  grid-template-columns: 40% 50%;
+  grid-template-rows: auto auto;
+  justify-content: space-between;
+  align-items: center;
+}
+.tour-heading { align-self: end }
+.tour-heading .display { font-size: clamp(3rem, 5.55vw, 6.25rem) }
+.tour-info { align-self: start; margin-top: clamp(21px, 2.1vw, 36px) }
+.tour-info .course-stats { color: var(--accent); font-weight: 600; word-spacing: .13em; font-variant-numeric: tabular-nums }
+.tour-info .course-note { margin-top: 12px; max-width: 25em; min-height: 4.74em }
+.course-actions { margin-top: 32px; flex-wrap: wrap }
+.flip, .all-courses { margin-left: 18px; gap: 10px }
+.flip { min-width: 5em; justify-content: center }
+.all-courses .icon { width: 18px }
+.postcards {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  margin: 28px 4% 28px 6%;
+  font-size: min(2.8vw, 3rem);
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.paper, .scorecard, .postcards::after, .postcards::before {
+  padding: 2.4%;
+  background: #f6efdf;
+  position: relative;
+  border-radius: 4px;
+  box-shadow: -2px 12px 33px #001d2563, 0 1px 4px #011a232b;
+}
+.postcards::after, .postcards::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #eee5d4 url('/media/pearlwind-stamp.webp') center / cover content-box;
+  transform: translate(-5%, -1%) rotate(-8deg);
+}
+.postcards::after {
+  background-image: url('/media/sorairo-stamp.webp');
+  transform: translate(-2%, 0) rotate(-2deg);
+}
+.paper, .scorecard {
+  z-index: 1;
+  color: var(--deep);
+  backface-visibility: hidden;
+  transition: transform .6s cubic-bezier(.2,.65,.3,1);
+}
+.paper { transform: rotate(5deg) }
+.flipped .paper { transform: perspective(1100px) rotateY(-180deg) }
+.scorecard {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: space-evenly;
+  padding: 4%;
+  transform: perspective(1100px) rotateY(180deg);
+  text-align: center;
+}
+.flipped .scorecard { transform: perspective(1100px) rotateY(0) }
+.scorecard strong { font: var(--serif); letter-spacing: -.05em }
+.scorecard table {
+  width: 100%;
+  font-size: max(.68rem, .46em);
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+}
+.scorecard :is(td, th) { padding: .28em 0; border: 1px solid #c3bbaa }
+.scorecard tr:first-child { color: var(--cream); background: var(--ink) }
+.scorecard th[scope="row"] { width: 13% }
+.course-crop, .catalog-grid button span { display: block; overflow: hidden }
+img[src$="auroraCascade.webp"] { transform: scale(1.85) }
+.course-photo { width: 100%; aspect-ratio: 1.42; object-fit: cover; pointer-events: none }
+.paper figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: .57em .21em .37em;
+}
+.paper figcaption span { font: var(--serif); line-height: 1.18; letter-spacing: -.055em; white-space: nowrap }
+.paper small { font-size: max(.65rem, .35em); font-weight: 700; letter-spacing: .1em; white-space: nowrap }
+
+/* Match formats and a real shot from the game */
+.modes, .pricing {
+  position: relative;
+  isolation: isolate;
+  background: var(--deep);
+}
+.scenery {
+  position: absolute;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+}
+.modes::before, .pricing::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #06192355, #091c2ae6 52%, var(--deep) 88%),
+              linear-gradient(0deg,#071c25a1,transparent);
+}
+.modes .frame, .pricing .frame {
+  display: grid;
+  grid-template-columns: 44% 47%;
+  align-items: center;
+  justify-content: space-between;
+}
+.modes h2 { margin-bottom: 42px }
+.modes details { border-top: 1px solid #ffffff52 }
+.modes details:last-child { border-bottom: 1px solid #ffffff52 }
+.modes summary {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 20px;
+  font-size: clamp(1.4rem, 1.85vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  list-style: none;
+  cursor: pointer;
+}
+summary::-webkit-details-marker { display: none }
+.modes summary::after { content: '+'; font-weight: 400; color: var(--accent) }
+.modes [open] summary::after { content: '−' }
+.modes summary:hover { color: var(--accent) }
+.modes details p { margin: -4px 0 26px; max-width: 31em }
+.modes b { color: var(--cream) }
+.replay {
+  grid-area: 1 / 1;
+  display: grid;
+  justify-items: center;
+  justify-self: center;
+  gap: 17px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+.replay .round {
+  background: #081e29cc;
+  width: 82px;
+  height: 82px;
+  color: var(--cream);
+}
+.replay small { color: var(--accent); margin-left: 12px }
+
+/* Journal and offer */
+.stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: min(3vw, 46px); margin-top: 54px }
+.stories a { text-decoration: none }
+.stories img { aspect-ratio: 1.6; width: 100%; object-fit: cover; margin-bottom: 28px }
+.stories h3 { margin-top: 14px }
+.stories .eyebrow::before { width: 24px }
+.pricing::before {
+  background: linear-gradient(0deg, var(--ink), #071c25bf 42%, #071c25d9);
+}
+.pricing .pill { margin-top: 42px }
+.pricing .requirement { font-size: .91rem; margin-top: 14px; color: var(--quiet) }
+.offer h3 { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px }
+.offer h3 span, .offer strong { color: var(--accent) }
+.offer small { font-size: .52em; letter-spacing: .07em }
+.offer h3 + p { color: #f0f3f2 }
+.offer p + h3, .offer strong { margin-top: 28px; padding-top: 28px; border-top: 1px solid #ffffff63 }
+.offer p + p { margin-top: 14px; font-size: .97rem }
+.offer strong { display: block; font-size: clamp(1.25rem, 1.65vw, 1.85rem); letter-spacing: -.025em }
+
+.catalog-link { margin: 0 3% 28px }
+
+/* Course index and video player */
+html:has(dialog[open]) { overflow: hidden }
+dialog { border: 0; margin: auto; padding: 0; background: var(--ink); color: var(--cream) }
+dialog::backdrop { background: #031119ed }
+#movie { overflow: visible; background: transparent; width: max-content }
+#movie video { width: auto; height: min(88svh, 195vw); max-width: 88vw; border-radius: 12px; background: #000 }
+#movie .dismiss { position: absolute; top: 0; left: calc(100% + 24px) }
+#catalog { width: min(1090px, 94vw); max-height: 91svh; overscroll-behavior: contain }
+.catalog-head {
+  padding: 20px 3%;
+  position: sticky;
+  top: 0;
+  background: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.catalog-head h2 { font-size: clamp(1.8rem, 3vw, 2.6rem) }
+.catalog-grid { padding: 8px 3% 4%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 21px }
+.catalog-grid button { text-align: left; font-weight: 600; padding-bottom: 4px }
+.catalog-grid button span { margin-bottom: 8px }
+.catalog-grid img { aspect-ratio: 16 / 9; width: 100%; object-fit: cover }
+.catalog-grid button:is(:hover, [aria-current]) { color: var(--accent); box-shadow: 0 2px var(--accent) }
+
+@media (max-width: 1099px) {
+  .frame { width: 90% }
+  .section-head > p { max-width: 42% }
+  .steps { gap: 3vw }
+  .tour .frame { grid-template-columns: 43% 51% }
+  .modes .frame { grid-template-columns: 40% 53% }
+  .pricing .frame { grid-template-columns: 43% 51% }
+  .stories h3 { font-size: 1.42rem }
+}
+@media (max-width: 900px) {
+  .actions { gap: 18px }
+  .actions .pill { padding-inline: 19px; font-size: 1rem; min-height: 52px }
+  .watch { gap: 9px; font-size: .95rem }
+  .watch .round { width: 44px; height: 44px; min-height: 44px }
+  .tour .frame { grid-template-columns: 44% 50% }
+  .postcards { margin-inline: 3% }
+  .flip, .all-courses { margin-left: 6px }
+  .course-actions { font-size: .92rem }
+  .all-courses svg { display: none }
+  .catalog-grid { grid-template-columns: repeat(3, 1fr) }
+  .section-head > p, .steps p, .modes details p, .tour-info p, .offer p { font-size: 1rem }
+}
+@media (max-width: 740px), (max-aspect-ratio: 4/5) and (max-width: 1024px) {
+  .frame { width: calc(100% - 2 * var(--edge)) }
+  .section { padding-block: 70px }
+  .section-head { display: block }
+  .section-head > p { max-width: 32em; margin-top: 25px }
+  .steps { display: block; margin-top: 34px }
+  .steps li {
+    display: grid;
+    grid-template-columns: minmax(95px, 30%) 1fr;
+    grid-template-rows: auto auto;
+    gap: 10px 5%;
+    border-top: 1px solid var(--rule);
+    padding-block: 24px;
+    align-items: end;
+  }
+  .steps h3 { font-size: 1.38rem }
+  .steps img { grid-row: 1 / 3; height: 155px; margin: auto; border: 0; background: none }
+  .steps li:first-child img { padding: 0; mask-image: linear-gradient(transparent, black 8%) }
+  .steps p { margin: 0; font-size: .97rem; line-height: 1.5; align-self: start }
+  .lesson > a { margin-top: 7px }
+  .tour { background-size: auto 90%; background-position: 50% 10% }
+  .tour .frame, .pricing .frame, .modes .frame { display: block }
+  .tour-heading .display { font-size: clamp(2.75rem, 11vw, 4rem) }
+  .postcards { width: min(85%, 430px); font-size: min(5.7vw, 2.15rem); margin: 56px auto 60px }
+  .tour-info { margin: 0 }
+  .tour-info .course-note { max-width: none }
+  .course-actions { margin-top: 25px }
+  .all-courses { margin-left: auto }
+  .modes .scenery { top: auto; height: 400px; object-position: 46% center }
+  .modes::before { background: linear-gradient(0deg, #071c25d6, #071c2526 160px, #071c25cc 313px, var(--deep) 399px) }
+  .modes h2 { margin-bottom: 30px }
+  .modes summary { font-size: 1.3rem; padding-block: 16px }
+  .modes details p { max-width: none }
+  .replay { width: fit-content; margin: 49px auto 0; gap: 30px; padding-block: 74px 18px; text-shadow: 0 2px 10px #05232b }
+  .stories { display: block; margin-top: 34px }
+  .journal .section-head { display: flex; align-items: center; flex-wrap: wrap; gap: 15px }
+  .journal .display { font-size: clamp(2.1rem, 8vw, 3.3rem) }
+  .journal .inline-link { font-size: .93rem; gap: 6px }
+  .stories a { display: grid; grid-template-columns: 31% 1fr; gap: 10px 5%; padding-block: 20px; border-top: 1px solid var(--rule) }
+  .stories img { aspect-ratio: 1.2; grid-row: 1/3; margin: auto }
+  .stories .eyebrow { font-size: .61rem; align-self: end; letter-spacing: .12em }
+  .stories .eyebrow::before { display: none }
+  .stories h3 { font-size: clamp(1.13rem, 4.1vw, 1.4rem); margin-top: 0; text-wrap: pretty }
+  .offer { margin-top: 48px }
+  .pricing .pill { margin-top: 29px }
+  .pricing::before { background: linear-gradient(#071c258a, #071c25e6 42%, var(--ink)) }
+  .catalog-grid { grid-template-columns: repeat(2, 1fr); gap: 21px 12px }
+  .catalog-grid button { font-size: .91rem }
+}
+@media (max-width: 480px) {
+  .actions .pill { font-size: .95rem; gap: 8px; min-height: 50px; padding-inline: 17px }
+  .actions .icon { width: 20px; height: 20px }
+  .watch { font-size: .9rem }
+}
+@media (max-width: 380px) {
+  .actions { gap: 12px }
+  .actions .pill { font-size: .88rem; padding-inline: 12px }
+  .watch { font-size: .84rem; gap: 6px }
+  .steps li { grid-template-columns: 25% 1fr }
+  .steps h3 { font-size: 1.19rem }
+  .paper small { letter-spacing: 0; font-size: .59rem }
+  .course-actions { gap: 6px; font-size: .855rem }
+}
+@media (max-aspect-ratio: 3/4) {
+  #movie .dismiss { top: auto; bottom: calc(100% + 8px); left: auto; right: 0 }
+  #movie { margin-block: 70px auto }
+  #movie video { height: min(calc(100svh - 90px), 189vw) }
+}
+
+@media (max-width: 1099px) {
+  .numbers { width: 63%; font-size: .82rem }
+  .numbers a { gap: 6px }
+  .phone { width: min(23vw, 33svh) }
+  .hero h1 { font-size: 10vw }
+}
+@media (max-width: 900px) {
+  .numbers { width: 100% }
+  .phone { width: min(25vw, 31svh) }
+  .hero { min-height: min(100svh, 1050px) }
+}
+@media (max-width: 740px) { .hero { --coast: url('/media/coast-small.webp') } }
+@media (max-width: 740px) and (orientation: portrait), (max-width: 560px) {
+  .hero {
+    background:
+      linear-gradient(90deg, #0a1d2cd1, transparent 82%),
+      linear-gradient(#071a28b5, #071a2826 24%, #071a282e 45%, #071a28fa 80%),
+      var(--deep) var(--coast) 56% top / auto 86% no-repeat;
+  }
+  .hero-content { grid-template-columns: 58% 42%; grid-template-rows: minmax(min(41svh, 80vw), auto) auto; padding-block: 14px }
+  .hero h1 { font-size: 16vw; line-height: .94; margin-top: .29em; max-width: 3.36em }
+  .hero .eyebrow { font-size: .66rem; gap: 8px }
+  .hero .eyebrow::before { width: 20px }
+  .hero-title { align-self: center }
+  .phone {
+    grid-row: 1 / 2;
+    position: relative;
+    width: min(33vw, 20svh);
+    transform: perspective(850px) rotateY(-15deg) rotateZ(10deg);
+    box-shadow: 0 0 0 1px #a1a2a4, 0 0 0 2px #626467, -1px 1px 0 3px #2c3135, -12px 20px 24px #0619238c;
+  }
+  .hero-copy { grid-column: 1 / -1 }
+  .pitch { max-width: 26em; text-wrap: pretty; font-size: clamp(1.06rem, 4.2vw, 1.25rem); margin-top: 26px }
+  .actions { margin-top: 28px; gap: clamp(10px, 4vw, 30px); flex-wrap: wrap }
+  .numbers { min-height: 110px; padding-block: 15px 20px; align-items: flex-start; gap: 12px }
+  .numbers a { flex-direction: column; gap: 5px; font-size: .81rem; line-height: 1.18; text-align: center; max-width: 8em }
+  .numbers b { font-size: 1.65rem }
+}
+@media (max-width: 359px) {
+  .actions .pill .icon { display: none }
+  .numbers a { font-size: .735rem }
+}
+@media (max-height: 550px) and (min-width: 561px) {
+  .hero h1 { font-size: 9.35vw }
+  .hero-content { padding-block: 24px }
+  .pitch { font-size: 1rem }
+  .phone { width: min(20vw, 153px) }
+  .actions { gap: 14px }
+  .watch { font-size: .86rem }
+  .actions .pill { font-size: .94rem; padding-inline: 14px }
+  .numbers { width: 100% }
+}
+@media (min-width: 901px) and (max-width: 1099px) {
+  .course-actions { font-size: .935rem }
+  .flip, .all-courses { margin-left: 6px }
+}
+@media (min-width: 561px) and (max-height: 550px) {
+  .hero { min-height: max(100svh, 465px) }
+  .hero-content { padding-block: 16px 32px }
+  .hero .club-nav { min-height: 68px }
+  .hero .eyebrow { font-size: .65rem; margin-bottom: 14px }
+  .pitch { margin-top: 18px }
+  .numbers { min-height: 68px }
+  .actions { margin-top: 21px }
+}
+@media (min-width: 561px) and (max-width: 670px) and (orientation: landscape) {
+  .actions .pill .icon { display: none }
+  .actions .pill { font-size: .86rem }
+  .numbers { font-size: .76rem }
+  .numbers b { font-size: 1.32rem }
+}

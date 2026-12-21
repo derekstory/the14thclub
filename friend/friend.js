@@ -1,4 +1,4 @@
-import { parseFriendQuery, storeAvailable, storeURL } from './link.mjs';
+import { parseFriendQuery, storeAvailable, storeURL } from './link.mjs?v=20261221';
 import { translations, languageFor } from './translations.mjs';
 
 const language = languageFor(navigator.languages || [navigator.language]);

@@ -1,6 +1,4 @@
-// Flip only after the public listing responds successfully. Apple ID is confirmed;
-// the public US listing returned HTTP 404 on 2026-09-10.
-export const storeAvailable = false;
+export const storeAvailable = true;
 export const storeURL = 'https://apps.apple.com/app/id6805187819';
 
 export function parseFriendQuery(search) {
