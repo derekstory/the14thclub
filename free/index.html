@@ -63,7 +63,7 @@
   <section id="offer">
     <p class="eyebrow">iPhone launch offer</p>
     <h1 class="display">All 16 courses.<br><em>Free.</em></h1>
-    <p class="detail">Confirm the free unlock on your iPhone. Then open The 14th Club and swing your phone like a club.</p>
+    <p class="detail">On your iPhone, tap Redeem below and confirm the free unlock in the App Store. Then open The 14th Club to play.</p>
     <a class="pill" id="redeem" href="https://apps.apple.com/redeem/?code=LAUNCHPROMO&amp;ctx=offercodes&amp;id=6805187819">Redeem on the App Store <span aria-hidden="true">↗</span></a>
     <p class="terms">Redeem before <time datetime="2026-12-30T00:00:00-08:00">Dec 30, 2026 (Pacific time)</time>, while codes last. Only confirm if Apple shows the unlock as free.</p>
   </section>
@@ -94,9 +94,47 @@
   window.addEventListener('pageshow', () => {
     if (Date.now() >= ends) refreshOffer();
   });
-  if (!offer.hidden && /iPhone/.test(navigator.userAgent)) {
-    location.replace(redeem.href);
+  // Reduce the referrer to a fixed category on-device. Never send a URL or a visitor ID.
+  function source() {
+    if (!document.referrer) return 'direct';
+    try {
+      const host = new URL(document.referrer).hostname.toLowerCase();
+      const groups = {
+        tiktok: ['tiktok.com'], instagram: ['instagram.com'], facebook: ['facebook.com', 'fb.com', 'messenger.com'],
+        reddit: ['reddit.com', 'redd.it'], youtube: ['youtube.com', 'youtu.be'], threads: ['threads.com', 'threads.net'],
+        x: ['x.com', 'twitter.com', 't.co'], pinterest: ['pinterest.com', 'pin.it'], discord: ['discord.com', 'discord.gg'],
+        search: ['google.com', 'google.co.uk', 'google.ca', 'bing.com', 'duckduckgo.com', 'yahoo.com', 'ecosia.org'],
+        club: ['the14thclub.com']
+      };
+      for (const [name, domains] of Object.entries(groups)) {
+        if (domains.some(domain => host === domain || host.endsWith('.' + domain))) return name;
+      }
+      return 'other';
+    } catch { return 'direct'; }
   }
+  const channel = source();
+  function count(event) {
+    if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+    fetch('https://counts.the14thclub.com/' + event + '/' + channel, {
+      method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer',
+      keepalive: true, cache: 'no-store', redirect: 'error'
+    }).catch(() => {});
+  }
+  function countView() {
+    if (document.visibilityState !== 'visible') return;
+    document.removeEventListener('visibilitychange', countView);
+    count('visit');
+  }
+  document.addEventListener('visibilitychange', countView);
+  countView();
+  redeem.addEventListener('click', event => {
+    if (Date.now() >= ends) {
+      event.preventDefault();
+      refreshOffer();
+    } else if (event.isTrusted && !event.defaultPrevented) {
+      count('tap');
+    }
+  });
 </script>
 </body>
 </html>
