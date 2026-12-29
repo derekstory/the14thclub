@@ -1,0 +1,133 @@
+:root { --pine: #0a211d }
+body { background: var(--pine) }
+main {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: max(4svh, env(safe-area-inset-top)) 0 max(4svh, env(safe-area-inset-bottom)) max(7vw, env(safe-area-inset-left));
+}
+.scene {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: min(61vw, 115svh);
+  mask-image: linear-gradient(90deg, transparent, black 29%);
+}
+.photo {
+  position: absolute;
+  width: 100%;
+  bottom: 0;
+  mask-image: linear-gradient(transparent, black 28%);
+}
+.photo img { width: 100% }
+/* Keep the ink registered to the dimples at every viewport size. */
+.photo::after {
+  content: "";
+  position: absolute;
+  width: 31.3%;
+  aspect-ratio: 1734 / 907;
+  left: 49.9%;
+  top: 59.94%;
+  transform: translate(-50%, -50%);
+  background: #061b35;
+  mix-blend-mode: multiply;
+  mask: url('../wordmark-480.webp') center / contain no-repeat;
+}
+.eyebrow { color: #f5d491 }
+h1 {
+  margin: clamp(16px, 2.6svh, 30px) 0 0 -.045em;
+  font-size: clamp(3rem, min(8.1vw, 13.5svh), 10rem);
+  line-height: .98;
+  letter-spacing: -.065em;
+  word-spacing: .055em;
+}
+h1 em {
+  display: block;
+  width: fit-content;
+  color: var(--accent);
+  font: italic 500 1.12em/.98 Bodoni, Georgia, serif;
+  letter-spacing: -.06em;
+  padding-left: .03em;
+}
+.play { width: min(43vw, 33rem) }
+.pitch {
+  font-size: clamp(1.04rem, 1.55vw, 1.45rem);
+  line-height: 1.42;
+  text-wrap: balance;
+  margin-top: clamp(32px, 5.8svh, 64px);
+}
+ul {
+  list-style: none;
+  padding: 0;
+  margin: clamp(20px, 3.65svh, 40px) 0 clamp(26px, 5svh, 54px);
+  display: flex;
+  gap: clamp(14px, 2.1vw, 36px);
+  font-size: clamp(.82rem, 1.12vw, 1.05rem);
+  font-weight: 600;
+}
+li { display: flex; align-items: center; gap: .5em }
+.icon { width: 1.45em; height: 1.45em; color: var(--accent) }
+#download {
+  display: block;
+  width: clamp(184px, 15vw, 228px);
+  border-radius: 12px;
+  transition: transform .2s;
+}
+#download img { width: 100% }
+#download:hover { transform: translateY(-2px) }
+#download:active { transform: scale(.98) }
+.details { font-size: .86rem; margin-top: 16px; color: var(--quiet); text-wrap: balance }
+.details span { margin-inline: .2em }
+@media (min-width: 741px) and (max-aspect-ratio: 13/10) {
+  .scene { width: 72vw; right: -10vw; bottom: 6%; mask-image: linear-gradient(90deg, transparent, black 30%) }
+  .photo { bottom: 50%; transform: translateY(63%); mask-image: linear-gradient(transparent, black 30%, black 90%, transparent) }
+  li { flex-direction: column }
+  ul { gap: 2.6vw }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  main { padding-block: 16px }
+  h1 { font-size: clamp(2rem, 10.8svh, 3.8rem); margin-top: 8px }
+  .pitch { margin-top: 20px; font-size: .94rem }
+  ul { margin: 12px 0 14px; gap: 12px; font-size: .77rem }
+  .details { margin-top: 8px; font-size: .76rem }
+  #download { width: 153px }
+}
+@media (max-width: 740px) and (orientation: portrait), (max-width: 620px) {
+  main {
+    text-align: center;
+    align-items: center;
+    padding: max(3.5svh, env(safe-area-inset-top), 16px) 0 max(2.6svh, env(safe-area-inset-bottom), 16px);
+  }
+  .eyebrow { justify-content: center; gap: 12px }
+  .eyebrow::after { content: ""; width: 28px; height: 1px; background: currentColor }
+  h1 { font-size: min(16vw, 8svh); margin: 1.55svh 0 0 }
+  h1 em { margin-inline: auto; padding-left: 0 }
+  .scene {
+    position: relative;
+    flex: 1 0 auto;
+    width: 100%;
+    min-height: max(63vw, 36svh);
+    mask-image: linear-gradient(transparent, black 10%, black 74%, transparent 99%);
+  }
+  .photo {
+    width: max(100%, 51svh);
+    top: 41%;
+    left: 50%;
+    bottom: auto;
+    transform: translate(-50%,-60%);
+    mask-image: linear-gradient(transparent 8%, black 38%, black 84%, transparent 100%);
+  }
+  .play { width: min(92%, 27rem) }
+  .pitch { font-size: clamp(1rem, 2svh, 1.25rem); margin-top: 0; line-height: 1.36 }
+  ul { margin: clamp(16px, 2.7svh, 30px) 0; gap: 0; font-size: clamp(.78rem, 3.48vw, .95rem) }
+  li { flex: 1; flex-direction: column; gap: .34em; line-height: 1.25 }
+  li + li { border-left: 1px solid var(--rule) }
+  .icon { width: 1.6em; height: 1.6em }
+  #download { width: clamp(170px, 23svh, 218px); margin: 0 auto }
+  .details { margin-top: 1.75svh; font-size: clamp(.74rem, 3.2vw, .88rem) }
+}
